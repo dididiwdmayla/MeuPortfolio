@@ -1,580 +1,922 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Willian — Sites sob medida que trocam de pele</title>
+<meta name="description" content="Desenvolvedor web do Paraná. Sites sob medida, do zero, com a identidade de cada negócio: lanchonete, estúdio de tatuagem, personal trainer, arquitetura, fotografia e mais.">
+<meta name="author" content="Willian">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="canonical" href="https://meu-portfoliowilldev.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Willian — Sites sob medida">
+<meta property="og:title" content="Sites que não parecem site de esquina.">
+<meta property="og:description" content="Um portfólio que troca de pele a cada projeto. Role e veja seis negócios, seis identidades, um só desenvolvedor.">
+<meta property="og:url" content="https://meu-portfoliowilldev.vercel.app/">
+<meta property="og:image" content="https://meu-portfoliowilldev.vercel.app/uploads/og-portfolio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sites que não parecem site de esquina.">
+<meta name="twitter:description" content="Um portfólio que troca de pele a cada projeto.">
+<meta name="twitter:image" content="https://meu-portfoliowilldev.vercel.app/uploads/og-portfolio.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23C6F135'%3EW%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Willian — Sites sob medida","url":"https://meu-portfoliowilldev.vercel.app/","image":"https://meu-portfoliowilldev.vercel.app/uploads/og-portfolio.jpg","description":"Desenvolvimento de sites sob medida para pequenos negócios.","areaServed":"BR","address":{"@type":"PostalAddress","addressRegion":"PR","addressCountry":"BR"},"sameAs":["https://www.instagram.com/wdsoftware_dev"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:ital,wght@0,400;0,500;1,800&family=Pirata+One&family=Baloo+2:wght@800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PORTFÓLIO CAMALEÃO — v2
+   Sem framework e sem dependência em tempo de execução:
+   HTML + CSS + um script pequeno. Cada seção de projeto
+   (data-theme) troca as variáveis de cor do site inteiro.
+   ========================================================= */
+:root{
+  --bg:#0A0A0B; --fg:#F4F4EF; --muted:#9A9A93; --accent:#C6F135; --line:rgba(244,244,239,.14);
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.45,0,.2,1);
+  --skin-t:.7s;
+  --pad-x:clamp(22px,6vw,96px);
+  --f-ui:'Space Grotesk',system-ui,sans-serif;
+  --f-body:'Archivo',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  transition:background-color var(--skin-t) var(--ease-io), color var(--skin-t) var(--ease-io)}
+body.wiping{transition:color var(--skin-t) var(--ease-io)}
+::selection{background:var(--accent);color:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--accent);color:#0A0A0B;padding:10px 16px;border-radius:8px;font:600 14px var(--f-ui);text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.ui{font-family:var(--f-ui)}
+.eyebrow{font:500 12px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- camadas fixas: textura por pele + cortina de troca ---------- */
+.layers{position:fixed;inset:0;z-index:0;pointer-events:none}
+.tx{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease-io)}
+.tx.on{opacity:1}
+.noise{position:absolute;inset:0;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.45'/></svg>")}
+.blob{position:absolute;border-radius:58% 42% 44% 56%/46% 58% 42% 54%;filter:blur(50px);animation:blob 20s ease-in-out infinite alternate}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}100%{transform:translate(-20px,24px) scale(.94)}}
+.wipe{position:absolute;inset:0;will-change:clip-path}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;z-index:150;background:#0A0A0B;display:flex;align-items:center;justify-content:center;transition:opacity .6s var(--ease-io),visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.pl-word{display:flex;overflow:hidden;font:700 clamp(36px,7vw,84px)/1 var(--f-ui);letter-spacing:.04em;color:#F4F4EF}
+.pl-word span{display:inline-block;transform:translateY(110%);animation:plIn .6s var(--ease) forwards,plSkin 1s steps(1) forwards;animation-delay:calc(var(--i)*45ms),calc(300ms + var(--i)*45ms)}
+@keyframes plIn{to{transform:translateY(0)}}
+@keyframes plSkin{0%{color:#FFC61A}16%{color:#E5303E}33%{color:#35D2CE}50%{color:#C9A24B}66%{color:#E85D1F}83%{color:#8A7A5C}100%{color:#F4F4EF}}
+.pl-word span:last-child{animation:plIn .6s var(--ease) forwards;animation-delay:calc(var(--i)*45ms);color:#C6F135}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;top:0;left:0;z-index:120;pointer-events:none;opacity:0;transition:opacity .3s}
+.has-cursor .cursor{opacity:1}
+#cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent)}
+#cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid var(--fg);display:flex;align-items:center;justify-content:center;
+  transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .35s,border-color .6s}
+#cur-ring span{font:600 11px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--bg);opacity:0;transition:opacity .2s;white-space:nowrap}
+#cur-ring.hover{width:64px;height:64px;margin:-32px 0 0 -32px}
+#cur-ring.label{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--accent);border-color:var(--accent)}
+#cur-ring.label span{opacity:1}
+.has-cursor, .has-cursor *{cursor:none!important}
+
+/* ---------- topo fixo ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad-x);
+  transition:transform .5s var(--ease),background-color var(--skin-t),border-color var(--skin-t)}
+.top.scrolled{background:color-mix(in oklab,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.top.hide{transform:translateY(-110%)}
+.logo{font:700 18px/1 var(--f-ui);letter-spacing:.04em;text-decoration:none;color:var(--fg)}
+.logo b{color:var(--accent);font-weight:700;transition:color var(--skin-t)}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font:500 13px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--muted);transition:color .25s}
+.nav a:hover{color:var(--fg)}
+.nav .cta{color:var(--bg);background:var(--fg);padding:10px 16px;border-radius:999px;transition:background-color .25s,color .25s}
+.nav .cta:hover{background:var(--accent);color:#0A0A0B}
+@media (max-width:640px){.nav a:not(.cta){display:none}}
+
+/* ---------- trilho de peles (desktop) ---------- */
+.rail{position:fixed;right:clamp(14px,2vw,28px);top:50%;z-index:50;transform:translate(20px,-50%);opacity:0;pointer-events:none;display:flex;flex-direction:column;gap:10px;transition:opacity .5s,transform .5s var(--ease)}
+.rail.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.rail a{position:relative;display:block;width:4px;height:44px;border-radius:4px;background:var(--line);overflow:hidden;text-decoration:none}
+.rail a i{position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--p,0));background:var(--c)}
+.rail a span{position:absolute;right:16px;top:50%;transform:translate(8px,-50%);opacity:0;white-space:nowrap;font:600 11px/1 var(--f-ui);letter-spacing:.16em;color:var(--fg);transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
+.rail:hover a span,.rail a:focus-visible span{opacity:.55;transform:translate(0,-50%)}
+.rail a.active span{opacity:1!important;transform:translate(0,-50%)}
+.rail a{overflow:visible}
+.rail a i{border-radius:4px}
+@media (max-width:900px){.rail{display:none}}
+
+/* ---------- contador inferior ---------- */
+.counter{position:fixed;left:var(--pad-x);bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px;border-radius:999px;
+  background:color-mix(in oklab,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);
+  font:500 12px/1 var(--f-ui);letter-spacing:.18em;color:var(--muted);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s var(--ease),border-color var(--skin-t),background-color var(--skin-t)}
+.counter.on{opacity:1;transform:none}
+.counter .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);transition:background-color var(--skin-t)}
+.counter b{color:var(--fg);font-weight:600}
+.counter .bar{width:46px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.counter .bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* ---------- reveal genérico (só com JS ativo) ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d,0)*1s)}
+.js [data-reveal].in{opacity:1;transform:none;filter:none}
+
+/* ---------- HERO ---------- */
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;padding:clamp(96px,14vh,140px) var(--pad-x) 0;position:relative}
+.hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3.4vh,38px);padding-bottom:40px}
+.status{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 12px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--accent) 60%,transparent)}80%,100%{box-shadow:0 0 0 10px transparent}}
+.hero h1{margin:0;font:700 clamp(44px,9vw,132px)/.96 var(--f-ui);letter-spacing:-.035em;max-width:13ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .wd{display:inline-block}
+.js .hero h1 .wd{transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(.15s + var(--i)*70ms)}
+.ready .hero h1 .wd{transform:none}
+.hero h1 em{font-style:normal;color:var(--accent);transition:color var(--skin-t)}
+.hero p.lead{margin:0;max-width:52ch;font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:var(--muted)}
+.js .hero .later{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.7s + var(--i,0)*.12s)}
+.ready .hero .later{opacity:1;transform:none}
+
+/* seletor de peles */
+.skins{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.skins-list{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.sw{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);padding:0;background:conic-gradient(var(--a) 0 50%, var(--b) 0 100%);transform:rotate(-45deg);cursor:pointer;
+  transition:transform .45s var(--ease),border-color .3s}
+.sw:hover,.sw:focus-visible,.sw[aria-pressed="true"]{transform:rotate(135deg) scale(1.14);border-color:var(--fg)}
+.skins-hint{font:500 13px/1.4 var(--f-ui);color:var(--muted);max-width:26ch}
+.skins-hint b{color:var(--fg);font-weight:600}
+.scroll-cue{display:flex;align-items:center;gap:14px;font:500 12px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{width:1.5px;height:52px;background:var(--accent);animation:sline 2s var(--ease-io) infinite}
+@keyframes sline{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.marquee{border-top:1px solid var(--line);margin:0 calc(-1*var(--pad-x));overflow:hidden;padding:18px 0;transition:border-color var(--skin-t)}
+.marquee div{display:flex;width:max-content;animation:mq 30s linear infinite;font:500 13px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marquee span{padding-right:2.2em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- PROJETOS ---------- */
+.proj{min-height:100svh;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,88px);align-items:center;padding:clamp(96px,14vh,150px) var(--pad-x);overflow:clip}
+.proj.flip .shot{order:-1}
+.proj .ghost{position:absolute;z-index:-1;top:50%;font-size:clamp(180px,30vw,460px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;user-select:none;transition:-webkit-text-stroke-color var(--skin-t)}
+.proj:not(.flip) .ghost{right:-2vw}
+.proj.flip .ghost{left:-2vw}
+.copy{display:flex;flex-direction:column;gap:20px;position:relative}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meta .n{font:500 13px/1 var(--f-ui);letter-spacing:.2em;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 11px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;transition:border-color var(--skin-t)}
+.copy h2{margin:0}
+.copy p{margin:0;max-width:46ch;font-size:clamp(15px,1.35vw,18px);line-height:1.7;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font:500 12px/1 var(--f-ui);letter-spacing:.04em;padding:8px 12px;border-radius:8px;background:color-mix(in oklab,var(--fg) 7%,transparent);color:var(--fg);transition:background-color var(--skin-t)}
+.live{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;font:600 14px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--fg);padding:14px 0 8px;position:relative}
+.live::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--accent);transform-origin:right;transition:transform .5s var(--ease)}
+.live:hover::after{transform:scaleX(0)}
+.live .arr{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:var(--accent);color:var(--bg);transition:transform .45s var(--ease),background-color var(--skin-t)}
+.live:hover .arr{transform:rotate(-45deg) scale(1.1)}
+
+/* mockup do navegador */
+.shot{position:relative;perspective:1200px}
+.shot .par{will-change:transform}
+.frame{position:relative;border-radius:14px;overflow:hidden;transform-style:preserve-3d;transition:transform .8s var(--ease),box-shadow .8s var(--ease);box-shadow:0 50px 90px -40px rgba(0,0,0,.75)}
+.frame .bar{display:flex;align-items:center;gap:6px;padding:10px 14px}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.22}
+.frame .bar span{margin-left:12px;flex:1;max-width:280px;border-radius:6px;padding:5px 12px;font:500 10px/1.2 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in oklab,currentColor 9%,transparent)}
+.frame picture,.frame img{display:block;width:100%}
+.frame img{aspect-ratio:3/2;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
+.frame:hover img{transform:scale(1.035)}
+.frame .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.16),transparent 40%);opacity:0;transition:opacity .4s}
+.frame:hover .glare{opacity:1}
+.js .shot .frame{clip-path:inset(12% 12% 12% 12% round 14px);opacity:.001;transition:clip-path 1.2s var(--ease),opacity .6s,transform .8s var(--ease)}
+.js .shot.in .frame{clip-path:inset(0 0 0 0 round 14px);opacity:1}
+
+@media (max-width:900px){
+  .proj{grid-template-columns:1fr;min-height:auto;gap:36px;padding:clamp(80px,12vh,120px) var(--pad-x)}
+  .proj .shot,.proj.flip .shot{order:-1}
+  .proj .ghost{top:10%;font-size:52vw}
+}
+
+/* ---------- títulos com personalidade por pele ---------- */
+.split .ch{display:inline-block;white-space:pre}
+.split .w{display:inline-block;white-space:nowrap}
+.js .split .ch{opacity:0}
+.split.go .ch{animation-fill-mode:both;animation-duration:.9s;animation-timing-function:var(--ease);animation-delay:calc(var(--i)*var(--st,35ms))}
+/* Ingarandi: pula como hambúrguer na chapa */
+.h-burger{font:italic 800 clamp(44px,6.2vw,96px)/.92 'Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.h-burger.go .ch{animation-name:hBurger;animation-timing-function:cubic-bezier(.34,1.7,.5,1);--st:32ms}
+@keyframes hBurger{from{opacity:0;transform:translateY(80%) rotate(14deg) scale(.6)}to{opacity:1;transform:none}}
+/* Vertebra: acende como neon falhando */
+.h-vertebra{font:400 clamp(60px,8.4vw,124px)/.9 'Pirata One',serif;letter-spacing:.01em}
+.h-vertebra.go .ch{animation-name:hVert;animation-duration:1.3s;animation-timing-function:linear;animation-delay:calc(var(--r)*600ms)}
+@keyframes hVert{0%{opacity:0;filter:blur(6px)}10%{opacity:.9;filter:none}14%{opacity:.05}22%{opacity:1}30%{opacity:.2}38%,100%{opacity:1;text-shadow:0 0 28px color-mix(in oklab,var(--accent) 55%,transparent)}}
+/* Presença: entra em velocidade, com inclinação */
+.h-presenca{font:700 clamp(54px,7.6vw,112px)/.95 'Playfair Display',serif;letter-spacing:-.01em}
+.h-presenca.go .ch{animation-name:hPres;animation-duration:.7s;animation-timing-function:cubic-bezier(.16,1,.3,1);--st:28ms}
+@keyframes hPres{from{opacity:0;transform:translateX(-60px) skewX(-18deg)}to{opacity:1;transform:none}}
+/* Ateliê: devagar, como quem respira */
+.h-atelie{font:500 clamp(54px,7.6vw,112px)/.95 'Cormorant Garamond',serif;letter-spacing:-.01em}
+.h-atelie em{font-style:italic;color:var(--accent);transition:color var(--skin-t)}
+.h-atelie.go .ch{animation-name:hAtel;animation-duration:2s;--st:80ms}
+@keyframes hAtel{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* Moldent: revela como foto no revelador */
+.h-moldent{font:600 clamp(54px,7.6vw,112px)/.95 'Playfair Display',serif;letter-spacing:-.01em}
+.h-moldent.go .ch{animation-name:hMold;animation-duration:1.4s;--st:55ms}
+@keyframes hMold{from{opacity:0;filter:blur(14px) brightness(2.2);transform:scale(1.15)}to{opacity:1;filter:none;transform:none}}
+.h-burger .acc,.h-vertebra .acc,.h-presenca .acc,.h-moldent .acc{color:var(--accent);transition:color var(--skin-t)}
+.h-moldent .acc{font-style:italic}
+
+/* Letrinha: peças jogáveis */
+.tiles{display:flex;gap:8px;flex-wrap:wrap;perspective:700px;list-style:none;margin:0;padding:0}
+.tile{width:clamp(40px,3.8vw,56px);height:clamp(40px,3.8vw,56px);position:relative;transform-style:preserve-3d;transition:transform .6s var(--ease);cursor:pointer;border:0;padding:0;background:none;font:800 clamp(19px,1.9vw,26px)/1 'Baloo 2',sans-serif}
+.tile .f,.tile .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #1E1B16;box-shadow:4px 4px 0 #1E1B16}
+.tile .f{background:#FFFDF4;color:#1E1B16}
+.tile .f.o{background:#E85D1F;color:#FFFDF4}
+.tile .b{transform:rotateX(180deg);color:#FFFDF4}
+.tile[data-s="ok"] .b{background:#3E9E5A}
+.tile[data-s="near"] .b{background:#E2B33C;color:#1E1B16}
+.tile[data-s="no"] .b{background:#8A8270}
+.tile.turned{transform:rotateX(180deg)}
+.js .tiles .tile{opacity:0;transform:rotateX(90deg)}
+.tiles.go .tile{opacity:1;transform:none;transition:transform .7s var(--ease) calc(var(--i)*80ms),opacity .4s calc(var(--i)*80ms)}
+.tiles.go .tile.turned{transform:rotateX(180deg)}
+.tiles.done .tile{transition-delay:0s}
+.tiles.done .tile:not(.turned):hover{transform:translateY(-4px)}
+.tiles-hint{font:500 12px/1.4 var(--f-ui);letter-spacing:.06em;color:var(--muted)}
+
+/* ---------- interlúdio: seis peles ---------- */
+.reel{padding:clamp(80px,14vh,160px) 0 clamp(40px,8vh,80px);overflow:hidden}
+.reel-track{display:flex;gap:.5em;white-space:nowrap;font-size:clamp(56px,10vw,150px);line-height:1;will-change:transform}
+.reel-track span{display:inline-block}
+.reel-track .o{color:transparent;-webkit-text-stroke:1.5px var(--c)}
+.reel-track .s{color:var(--c)}
+.reel h2{margin:clamp(36px,6vh,64px) var(--pad-x) 0;font:700 clamp(30px,4.4vw,64px)/1.02 var(--f-ui);letter-spacing:-.02em;max-width:18ch}
+.reel h2 span{color:var(--muted)}
+
+/* ---------- processo ---------- */
+.sec{position:relative;padding:clamp(80px,12vh,140px) var(--pad-x)}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(40px,6vh,64px)}
+.sec-head h2{margin:0;font:700 clamp(38px,5.6vw,80px)/1 var(--f-ui);letter-spacing:-.025em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:-24px;height:1px;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
+.step{border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.6vw,38px);display:flex;flex-direction:column;gap:14px;background:color-mix(in oklab,var(--fg) 4%,transparent);transition:border-color .4s,transform .7s var(--ease);will-change:transform;position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),color-mix(in oklab,var(--accent) 14%,transparent),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.step:hover{border-color:color-mix(in oklab,var(--accent) 60%,transparent)}
+.step:hover::after{opacity:1}
+.step .k{font:700 15px/1 var(--f-ui);color:var(--accent);letter-spacing:.06em}
+.step h3{margin:0;font:600 clamp(22px,2vw,28px)/1.1 var(--f-ui)}
+.step p{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
+
+/* ---------- sobre ---------- */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.badge{position:relative;width:clamp(200px,24vw,300px);aspect-ratio:1;margin:auto}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+.badge svg text{font:600 9.5px var(--f-ui);letter-spacing:3.2px;fill:var(--muted);text-transform:uppercase}
+.badge .core{position:absolute;inset:18%;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 clamp(64px,8vw,104px)/1 var(--f-ui);color:var(--accent)}
+.badge .pr{position:absolute;bottom:12%;right:8%;background:var(--accent);color:#0A0A0B;border-radius:999px;padding:7px 14px;font:600 11px/1 var(--f-ui);letter-spacing:.08em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h2{margin:0 0 18px;font:700 clamp(32px,4.2vw,58px)/1.04 var(--f-ui);letter-spacing:-.02em}
+.about p{margin:0;max-width:52ch;font-size:clamp(15px,1.5vw,19px);line-height:1.7;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;gap:clamp(16px,2vw,28px);border-top:1px solid var(--line);margin-top:clamp(48px,7vh,80px);padding-top:clamp(28px,4vh,44px);list-style:none;padding-left:0}
+.stats li{display:flex;flex-direction:column;gap:8px}
+.stats b{font:700 clamp(40px,5vw,68px)/1 var(--f-ui);color:var(--accent);letter-spacing:-.02em}
+.stats span{font:500 13px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.about{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+
+/* ---------- CTA ---------- */
+.cta-sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,12vh,140px) var(--pad-x) clamp(24px,4vh,44px);background:var(--accent);color:#0A0A0B;position:relative;overflow:hidden;transition:background-color var(--skin-t)}
+.cta-sec ::selection{background:#0A0A0B;color:var(--accent)}
+.cta-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,48px)}
+.cta-sec h2{margin:0;font:700 clamp(46px,9vw,140px)/.94 var(--f-ui);letter-spacing:-.035em;max-width:12ch}
+.cta-sec h2 s{text-decoration-thickness:.08em;text-decoration-color:#0A0A0B;opacity:.55}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:clamp(20px,2.4vw,28px) clamp(32px,4vw,56px);font:600 clamp(17px,1.8vw,22px)/1 var(--f-ui);text-decoration:none;will-change:transform}
+.btn-dark{background:#0A0A0B;color:var(--accent)}
+.btn-line{border:1.5px solid #0A0A0B;color:#0A0A0B;transition:background-color .3s,color .3s}
+.btn-line:hover{background:#0A0A0B;color:var(--accent)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(10,10,11,.25);padding-top:22px;font:500 13px/1 var(--f-ui);letter-spacing:.06em}
+.foot nav{display:flex;gap:24px}
+.foot a{color:#0A0A0B;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s}
+.foot a:hover{border-color:#0A0A0B}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js [data-reveal],.js .split .ch,.js .tiles .tile,.js .hero h1 .wd,.js .hero .later{opacity:1!important;transform:none!important;filter:none!important}
+  .js .shot .frame{clip-path:none!important;opacity:1!important}
+  .marquee div,.badge svg,.blob{animation:none!important}
+}
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta charset="utf-8">
-<title>WILLIAN — Sites sob medida</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Archivo:ital,wght@0,400;0,500;0,600;1,700;1,800&amp;family=Pirata+One&amp;family=Baloo+2:wght@600;700;800&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
-<style>
-  html{scroll-behavior:smooth}
-  body{margin:0;background:#0A0A0B;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  *{box-sizing:border-box}
-  ::selection{background:#C6F135;color:#0A0A0B}
-  @keyframes wl-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes wl-scrollline{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-  @keyframes wl-blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}100%{transform:translate(-20px,24px) scale(.94)}}
-  @keyframes wl-pulse{0%,100%{opacity:1}50%{opacity:.35}}
-</style>
-</helmet>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#projetos">Pular para os projetos</a>
 
-<div id="site-root" data-hover-root="true" style="--bg:#0A0A0B; --fg:#F4F4EF; --muted:#9A9A93; --accent:#C6F135; --line:rgba(244,244,239,.14); background:var(--bg); color:var(--fg); font-family:'Archivo',sans-serif; min-height:100vh; position:relative; overflow-x:hidden; transition:background-color .9s cubic-bezier(.45,0,.2,1), color .9s cubic-bezier(.45,0,.2,1);">
-
-  <!-- ===== texture layers (crossfaded per skin) ===== -->
-  <div aria-hidden="true" style="position:fixed; inset:0; z-index:0; pointer-events:none;">
-    <div class="tx" data-tx="base" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background:radial-gradient(70% 55% at 70% -10%, rgba(198,241,53,.08), transparent 70%);"></div>
-    <div class="tx" data-tx="burger" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background:radial-gradient(55% 45% at 15% 15%, rgba(255,198,26,.12), transparent 70%);">
-      <div style="position:absolute; bottom:-14%; right:-6%; width:38vw; height:38vw; border-radius:58% 42% 44% 56% / 46% 58% 42% 54%; background:rgba(228,86,15,.16); filter:blur(46px); animation:wl-blob 20s ease-in-out infinite alternate-reverse;"></div>
-    </div>
-    <div class="tx" data-tx="vertebra" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background:radial-gradient(60% 50% at 50% 0%, rgba(229,48,62,.14), transparent 70%);">
-      <div style="position:absolute; inset:0; opacity:.5; mix-blend-mode:overlay; background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%220.4%22/></svg>');"></div>
-    </div>
-    <div class="tx" data-tx="presenca" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background-image:repeating-linear-gradient(90deg, rgba(237,241,244,.045) 0px, rgba(237,241,244,.045) 1px, transparent 1px, transparent 130px);">
-      <div style="position:absolute; inset:0; background:radial-gradient(55% 45% at 75% 0%, rgba(53,210,206,.10), transparent 70%);"></div>
-    </div>
-    <div class="tx" data-tx="atelie" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background:radial-gradient(60% 50% at 50% 10%, rgba(255,255,255,.5), transparent 75%);"></div>
-    <div class="tx" data-tx="moldent" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background:radial-gradient(50% 40% at 80% 8%, rgba(201,162,75,.10), transparent 70%);">
-      <div style="position:absolute; inset:0; opacity:.4; mix-blend-mode:overlay; background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%220.35%22/></svg>');"></div>
-    </div>
-    <div class="tx" data-tx="letrinha" style="position:absolute; inset:0; opacity:0; transition:opacity .9s cubic-bezier(.45,0,.2,1); background-image:repeating-linear-gradient(0deg, rgba(232,93,31,.06) 0px, rgba(232,93,31,.06) 1px, transparent 1px, transparent 42px), repeating-linear-gradient(90deg, rgba(232,93,31,.06) 0px, rgba(232,93,31,.06) 1px, transparent 1px, transparent 42px);"></div>
+<!-- texturas por pele + cortina da troca -->
+<div class="layers" aria-hidden="true">
+  <div id="wipes"></div>
+  <div class="tx" data-tx="base" style="background:radial-gradient(70% 55% at 70% -10%,rgba(198,241,53,.09),transparent 70%)"></div>
+  <div class="tx" data-tx="burger" style="background:radial-gradient(55% 45% at 15% 15%,rgba(255,198,26,.13),transparent 70%)">
+    <div class="blob" style="bottom:-14%;right:-6%;width:40vw;height:40vw;background:rgba(228,86,15,.18)"></div>
+    <div class="blob" style="top:10%;left:-10%;width:26vw;height:26vw;background:rgba(255,198,26,.08);animation-duration:26s"></div>
   </div>
+  <div class="tx" data-tx="vertebra" style="background:radial-gradient(60% 50% at 50% 0%,rgba(229,48,62,.16),transparent 70%)"><div class="noise" style="opacity:.55"></div></div>
+  <div class="tx" data-tx="presenca" style="background-image:repeating-linear-gradient(90deg,rgba(237,241,244,.045) 0 1px,transparent 1px 130px)"><div style="position:absolute;inset:0;background:radial-gradient(55% 45% at 75% 0%,rgba(53,210,206,.11),transparent 70%)"></div></div>
+  <div class="tx" data-tx="atelie" style="background:radial-gradient(60% 50% at 50% 10%,rgba(255,255,255,.55),transparent 75%)"></div>
+  <div class="tx" data-tx="moldent" style="background:radial-gradient(50% 40% at 80% 8%,rgba(201,162,75,.12),transparent 70%)"><div class="noise" style="opacity:.4"></div></div>
+  <div class="tx" data-tx="letrinha" style="background-image:repeating-linear-gradient(0deg,rgba(232,93,31,.06) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(232,93,31,.06) 0 1px,transparent 1px 42px)"></div>
+</div>
 
-  <!-- ===== preloader ===== -->
-  <div id="preloader" style="position:fixed; inset:0; z-index:100; background:#0A0A0B; display:flex; align-items:center; justify-content:center; transition:opacity .7s cubic-bezier(.45,0,.2,1), visibility .7s;">
-    <div style="display:flex; gap:.06em; overflow:hidden; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(34px,6vw,72px); letter-spacing:.04em; color:#F4F4EF;">
-      <span data-pl="0">W</span><span data-pl="1">I</span><span data-pl="2">L</span><span data-pl="3">L</span><span data-pl="4">I</span><span data-pl="5">A</span><span data-pl="6">N</span><span data-pl="7" style="color:#C6F135;">.</span>
-    </div>
-  </div>
+<div id="preloader" aria-hidden="true">
+  <div class="pl-word"><span style="--i:0">W</span><span style="--i:1">I</span><span style="--i:2">L</span><span style="--i:3">L</span><span style="--i:4">I</span><span style="--i:5">A</span><span style="--i:6">N</span><span style="--i:7">.</span></div>
+</div>
 
-  <!-- ===== custom cursor ===== -->
-  <div id="cur-dot" aria-hidden="true" style="position:fixed; top:0; left:0; width:6px; height:6px; border-radius:50%; background:var(--accent); z-index:99; pointer-events:none; opacity:0; will-change:transform;"></div>
-  <div id="cur-ring" aria-hidden="true" style="position:fixed; top:0; left:0; width:36px; height:36px; border-radius:50%; border:1.5px solid var(--fg); z-index:99; pointer-events:none; opacity:0; will-change:transform; transition:border-color .9s;"></div>
+<div id="cur-dot" class="cursor" aria-hidden="true"></div>
+<div id="cur-ring" class="cursor" aria-hidden="true"><span>abrir ↗</span></div>
 
-  <!-- ===== fixed skin counter ===== -->
-  <div id="skin-counter" style="position:fixed; left:clamp(16px,3vw,40px); bottom:clamp(16px,3vh,32px); z-index:40; font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:.2em; color:var(--muted); opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease, color .9s;">
-    <span id="skin-num" style="color:var(--fg); transition:color .9s;">01</span> / 06 — <span id="skin-name">INGARANDI</span>
-  </div>
+<header class="top" id="top">
+  <a class="logo" href="#inicio" aria-label="Willian, voltar ao início">WILLIAN<b>®</b></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#projetos">Projetos</a>
+    <a href="#processo">Processo</a>
+    <a href="#sobre">Sobre</a>
+    <a class="cta" href="#contato">Contato</a>
+  </nav>
+</header>
+
+<nav class="rail" id="rail" aria-label="Projetos">
+  <a href="#p-burger" data-k="burger" style="--c:#FFC61A"><i></i><span>01 INGARANDI</span></a>
+  <a href="#p-vertebra" data-k="vertebra" style="--c:#E5303E"><i></i><span>02 VERTEBRA</span></a>
+  <a href="#p-presenca" data-k="presenca" style="--c:#35D2CE"><i></i><span>03 PRESENÇA</span></a>
+  <a href="#p-atelie" data-k="atelie" style="--c:#8A7A5C"><i></i><span>04 ATELIÊ MARGEM</span></a>
+  <a href="#p-moldent" data-k="moldent" style="--c:#C9A24B"><i></i><span>05 MOLDENT</span></a>
+  <a href="#p-letrinha" data-k="letrinha" style="--c:#E85D1F"><i></i><span>06 LETRINHA</span></a>
+</nav>
+
+<div class="counter" id="counter" aria-hidden="true">
+  <span class="dot"></span><span><b id="c-num">01</b> / 06</span><span id="c-name">INGARANDI BURGER</span><span class="bar"><i id="c-bar"></i></span>
+</div>
+<p class="sr-only" aria-live="polite" id="skin-live"></p>
+
+<main id="inicio">
 
   <!-- ===== HERO ===== -->
-  <section data-theme="base" data-screen-label="Hero" style="min-height:100vh; display:flex; flex-direction:column; position:relative; z-index:1; padding:clamp(20px,4vw,48px) clamp(24px,6vw,96px) 0;">
-    <header style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:24px;">
-      <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; letter-spacing:.04em;">WILLIAN<span style="color:var(--accent);">®</span></span>
-      <span style="display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-family:'Space Grotesk',sans-serif;">
-        <span style="width:8px; height:8px; border-radius:50%; background:var(--accent); animation:wl-pulse 2.2s ease-in-out infinite;"></span>
-        disponível para projetos
-      </span>
-    </header>
-
-    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:clamp(24px,3.5vh,40px); padding:40px 0;">
-      <h1 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(42px,8.6vw,124px); line-height:.98; letter-spacing:-0.03em; max-width:14ch;">
-        <span data-word="0" style="display:inline-block;">Sites&nbsp;</span><span data-word="1" style="display:inline-block;">que&nbsp;</span><span data-word="2" style="display:inline-block;">não&nbsp;</span><span data-word="3" style="display:inline-block;">parecem&nbsp;</span><span data-word="4" style="display:inline-block; color:var(--accent);">site&nbsp;</span><span data-word="5" style="display:inline-block; color:var(--accent);">de&nbsp;</span><span data-word="6" style="display:inline-block; color:var(--accent);">esquina.</span>
+  <section class="hero" data-theme="base" aria-labelledby="h-hero">
+    <div class="hero-body">
+      <span class="status later" style="--i:0"><i></i>disponível para projetos</span>
+      <h1 id="h-hero">
+        <span class="ln"><span class="wd" style="--i:0">Sites</span> <span class="wd" style="--i:1">que</span> <span class="wd" style="--i:2">não</span></span>
+        <span class="ln"><span class="wd" style="--i:3">parecem</span> <em class="wd" style="--i:4">site</em></span>
+        <span class="ln"><em class="wd" style="--i:5">de</em> <em class="wd" style="--i:6">esquina.</em></span>
       </h1>
-      <p data-word="7" style="margin:0; max-width:54ch; font-size:clamp(16px,1.6vw,20px); line-height:1.6; color:var(--muted);">Desenvolvimento sob medida para negócios que querem ser levados a sério. Cada projeto com identidade própria — role a página e veja este site trocar de pele.</p>
-      <div data-word="8" style="display:flex; align-items:center; gap:14px;">
-        <span style="width:1.5px; height:52px; background:var(--accent); display:block; animation:wl-scrollline 2s cubic-bezier(.45,0,.2,1) infinite;"></span>
-        <span style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-family:'Space Grotesk',sans-serif;">role para explorar</span>
+      <p class="lead later" style="--i:1">Desenvolvimento sob medida para negócios que querem ser levados a sério. Cada projeto com identidade própria — role a página e veja este site trocar de pele.</p>
+      <div class="skins later" style="--i:2">
+        <ul class="skins-list" aria-label="Experimente as peles dos projetos">
+          <li><button class="sw" type="button" data-skin="burger" data-name="Ingarandi" style="--a:#241305;--b:#FFC61A" aria-label="Pele Ingarandi Burger"></button></li>
+          <li><button class="sw" type="button" data-skin="vertebra" data-name="Vertebra" style="--a:#0B0405;--b:#E5303E" aria-label="Pele Vertebra"></button></li>
+          <li><button class="sw" type="button" data-skin="presenca" data-name="Presença" style="--a:#0B0E14;--b:#35D2CE" aria-label="Pele Presença"></button></li>
+          <li><button class="sw" type="button" data-skin="atelie" data-name="Ateliê" style="--a:#F1EAE0;--b:#8A7A5C" aria-label="Pele Ateliê Margem"></button></li>
+          <li><button class="sw" type="button" data-skin="moldent" data-name="Moldent" style="--a:#151210;--b:#C9A24B" aria-label="Pele Moldent"></button></li>
+          <li><button class="sw" type="button" data-skin="letrinha" data-name="Letrinha" style="--a:#FAF4E4;--b:#E85D1F" aria-label="Pele Letrinha"></button></li>
+        </ul>
+        <span class="skins-hint" id="skins-hint"><b>Passe o mouse</b> numa cor pra vestir o site com a pele do projeto.</span>
       </div>
+      <div class="scroll-cue later" style="--i:3"><i></i>role para explorar</div>
     </div>
+    <div class="marquee" aria-hidden="true"><div>
+      <span>Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel · Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·</span>
+      <span>Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel · Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·</span>
+    </div></div>
+  </section>
 
-    <div style="border-top:1px solid var(--line); margin:0 calc(-1 * clamp(24px,6vw,96px)); overflow:hidden; padding:18px 0; transition:border-color .9s;">
-      <div style="display:flex; width:max-content; animation:wl-marquee 26s linear infinite; font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); white-space:nowrap;">
-        <span style="padding-right:2em;">Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·&nbsp;Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·&nbsp;Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·&nbsp;</span>
-        <span style="padding-right:2em;">Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·&nbsp;Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·&nbsp;Next.js · TypeScript · Tailwind · Framer Motion · Firebase · Vercel ·&nbsp;</span>
+  <div id="projetos">
+
+  <!-- ===== 01 INGARANDI ===== -->
+  <section class="proj" id="p-burger" data-theme="burger" aria-labelledby="t-burger">
+    <span class="ghost" aria-hidden="true" data-parallax="0.12" style="font-family:'Archivo',sans-serif;font-style:italic;font-weight:800">01</span>
+    <div class="copy">
+      <div class="meta" data-reveal><span class="n">01</span><span class="pill">Lanchonete · delivery</span></div>
+      <h2 id="t-burger" class="split h-burger">Ingarandi<br>Burger<span class="acc">!</span></h2>
+      <p data-reveal style="--d:.1">Cardápio digital com pedidos direto no site, pagamento via Mercado Pago e painel administrativo pro dono acompanhar tudo — sem pagar taxa de app de entrega.</p>
+      <ul class="tags" data-reveal style="--d:.18" aria-label="O que foi feito"><li>Pedidos online</li><li>Mercado Pago</li><li>Painel do dono</li></ul>
+      <a class="live" data-reveal style="--d:.26" href="https://lancheriademonstracao.vercel.app/" target="_blank" rel="noopener">Ver ao vivo <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
+    </div>
+    <div class="shot">
+      <div class="par" data-parallax="-0.06">
+        <a class="frame" data-tilt data-cursor href="https://lancheriademonstracao.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="background:#1A0E04;border:1px solid rgba(255,198,26,.28);color:#FBEFDC">
+          <div class="bar"><i></i><i></i><i></i><span style="color:#B08D5E">lancheriademonstracao.vercel.app</span></div>
+          <picture><source srcset="uploads/ingarandi.webp" type="image/webp"><img src="uploads/ingarandi.png" alt="" width="893" height="607" loading="lazy" decoding="async"></picture>
+          <span class="glare"></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== PROJETO 01 — INGARANDI BURGER ===== -->
-  <section data-theme="burger" data-screen-label="Projeto 01 Ingarandi Burger" style="min-height:100vh; position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:clamp(36px,5vw,80px); align-items:center; padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px);">
-    <div style="display:flex; flex-direction:column; gap:20px;">
-      <div data-reveal="0" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.2em; color:var(--muted);">01</span>
-        <span style="border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif; transition:border-color .9s;">Lanchonete · delivery</span>
+  <!-- ===== 02 VERTEBRA ===== -->
+  <section class="proj flip" id="p-vertebra" data-theme="vertebra" aria-labelledby="t-vertebra">
+    <span class="ghost" aria-hidden="true" data-parallax="0.12" style="font-family:'Pirata One',serif">02</span>
+    <div class="shot">
+      <div class="par" data-parallax="-0.05">
+        <a class="frame" data-tilt data-cursor href="https://vertebrademo.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="background:#0E0708;border:1px solid rgba(229,48,62,.38);color:#EAE0DB">
+          <div class="bar"><i></i><i></i><i></i><span style="color:#8E7A76">vertebrademo.vercel.app</span></div>
+          <picture><source srcset="uploads/vertebra.webp" type="image/webp"><img src="uploads/vertebra.png" alt="" width="908" height="617" loading="lazy" decoding="async"></picture>
+          <span class="glare"></span>
+        </a>
       </div>
-      <h2 data-reveal="0.08" style="margin:0; font-family:'Archivo',sans-serif; font-weight:800; font-style:italic; text-transform:uppercase; font-size:clamp(40px,5.8vw,88px); line-height:.94; letter-spacing:-0.02em;">Ingarandi<br>Burger<span style="color:var(--accent);">!</span></h2>
-      <p data-reveal="0.16" style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,18px); line-height:1.7; color:var(--muted);">Cardápio digital com pedidos direto no site, pagamento via Mercado Pago e painel administrativo pro dono acompanhar tudo — sem pagar taxa de app de entrega.</p>
-      <a data-reveal="0.24" href="https://lancheriademonstracao.vercel.app/" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:6px; transition:color .9s, letter-spacing .3s;" style-hover="letter-spacing:.2em; color:var(--accent);">Ver ao vivo <span aria-hidden="true">→</span></a>
     </div>
-    <div style="position:relative;">
-      <div data-parallax="-0.07" style="will-change:transform;">
-        <div style="position:relative; background:#1A0E04; border:1px solid rgba(255,198,26,.25); border-radius:14px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(0,0,0,.7);">
-          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(251,239,220,.1);">
-            <span style="width:9px; height:9px; border-radius:50%; background:rgba(251,239,220,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(251,239,220,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(251,239,220,.18);"></span>
-            <span style="margin-left:12px; flex:1; max-width:260px; background:rgba(251,239,220,.08); border-radius:6px; padding:4px 12px; font-size:10px; font-family:'Space Grotesk',sans-serif; color:#B08D5E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">lancheriademonstracao.vercel.app</span>
-          </div>
-          <img src="uploads/ingarandi.png" alt="Site Ingarandi Burger" style="display:block; width:100%; height:clamp(300px,34vw,440px); object-fit:cover; object-position:top;">
-        </div>
+    <div class="copy">
+      <div class="meta" data-reveal><span class="n">02</span><span class="pill">Estúdio de tatuagem</span></div>
+      <h2 id="t-vertebra" class="split h-vertebra">Vertebra<span class="acc">.</span></h2>
+      <p data-reveal style="--d:.1">Um estúdio de tatuagem não pode ter cara de clínica. Identidade dark construída do zero: vídeo de abertura com máscara SVG, tipografia autoral e um preto que não é o preto de todo mundo.</p>
+      <ul class="tags" data-reveal style="--d:.18" aria-label="O que foi feito"><li>Vídeo com máscara SVG</li><li>Tipografia autoral</li><li>Identidade dark</li></ul>
+      <a class="live" data-reveal style="--d:.26" href="https://vertebrademo.vercel.app/" target="_blank" rel="noopener">Ver ao vivo <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 03 PRESENÇA ===== -->
+  <section class="proj" id="p-presenca" data-theme="presenca" aria-labelledby="t-presenca">
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden">
+      <div data-parallax="0.16" style="position:absolute;top:6%;left:-2%;font:700 clamp(90px,15vw,230px)/1 'Playfair Display',serif;color:transparent;-webkit-text-stroke:1px rgba(53,210,206,.18);white-space:nowrap">FORÇA</div>
+      <div data-parallax="-0.14" style="position:absolute;bottom:4%;right:-4%;font:700 clamp(90px,15vw,230px)/1 'Playfair Display',serif;color:transparent;-webkit-text-stroke:1px rgba(237,241,244,.11);white-space:nowrap">MÉTODO</div>
+    </div>
+    <div class="copy">
+      <div class="meta" data-reveal><span class="n">03</span><span class="pill">Personal trainer</span></div>
+      <h2 id="t-presenca" class="split h-presenca">Presença<span class="acc">.</span></h2>
+      <p data-reveal style="--d:.1">Site do treinador Lucas Bertoni: vende método, não mensalidade. Palavras gigantes em parallax, seções de transformação e agendamento direto — performance com cara de editorial esportivo.</p>
+      <ul class="tags" data-reveal style="--d:.18" aria-label="O que foi feito"><li>Parallax tipográfico</li><li>Transformações</li><li>Agendamento direto</li></ul>
+      <a class="live" data-reveal style="--d:.26" href="https://presen-ademopersnonal.vercel.app/" target="_blank" rel="noopener">Ver ao vivo <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
+    </div>
+    <div class="shot">
+      <div class="par" data-parallax="-0.06">
+        <a class="frame" data-tilt data-cursor href="https://presen-ademopersnonal.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="background:#080B10;border:1px solid rgba(53,210,206,.3);color:#EDF1F4">
+          <div class="bar"><i></i><i></i><i></i><span style="color:#7C8894">presen-ademopersnonal.vercel.app</span></div>
+          <picture><source srcset="uploads/presenca.webp" type="image/webp"><img src="uploads/presenca.png" alt="" width="893" height="607" loading="lazy" decoding="async"></picture>
+          <span class="glare"></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== PROJETO 02 — VERTEBRA ===== -->
-  <section data-theme="vertebra" data-screen-label="Projeto 02 VERTEBRA" style="min-height:100vh; position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:clamp(36px,5vw,80px); align-items:center; padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px);">
-    <div style="position:relative; order:1;">
-      <div data-parallax="-0.06" style="will-change:transform;">
-        <div style="position:absolute; inset:-10px 10px 10px -10px; border:1px solid rgba(229,48,62,.5); border-radius:16px; transform:rotate(-1deg);"></div>
-        <div style="position:relative; background:#0E0708; border:1px solid rgba(229,48,62,.35); border-radius:14px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(0,0,0,.8);">
-          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(234,224,219,.1);">
-            <span style="width:9px; height:9px; border-radius:50%; background:rgba(234,224,219,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(234,224,219,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(234,224,219,.18);"></span>
-            <span style="margin-left:12px; flex:1; max-width:260px; background:rgba(234,224,219,.07); border-radius:6px; padding:4px 12px; font-size:10px; font-family:'Space Grotesk',sans-serif; color:#8E7A76;">vertebrademo.vercel.app</span>
-          </div>
-          <img src="uploads/vertebra.png" alt="Site VERTEBRA Studio" style="display:block; width:100%; height:clamp(300px,34vw,440px); object-fit:cover; object-position:top;">
-        </div>
+  <!-- ===== 04 ATELIÊ MARGEM ===== -->
+  <section class="proj flip" id="p-atelie" data-theme="atelie" aria-labelledby="t-atelie">
+    <span class="ghost" aria-hidden="true" data-parallax="0.1" style="font-family:'Cormorant Garamond',serif;font-style:italic">04</span>
+    <div class="shot">
+      <div class="par" data-parallax="-0.04">
+        <a class="frame" data-tilt data-cursor href="https://remix-ateli-margem-679712491853.us-east1.run.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="background:#FFFDF9;border:1px solid rgba(59,53,44,.16);border-radius:8px;color:#3B352C;box-shadow:0 40px 70px -34px rgba(59,53,44,.4)">
+          <div class="bar"><i></i><i></i><i></i><span style="color:#8C8272">remix-ateli-margem…run.app</span></div>
+          <picture><source srcset="uploads/atelie-margem.webp" type="image/webp"><img src="uploads/atelie-margem.png" alt="" width="612" height="760" loading="lazy" decoding="async"></picture>
+          <span class="glare"></span>
+        </a>
       </div>
     </div>
-    <div style="display:flex; flex-direction:column; gap:20px; order:2;">
-      <div data-reveal="0" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.2em; color:var(--muted);">02</span>
-        <span style="border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif; transition:border-color .9s;">Estúdio de tatuagem</span>
-      </div>
-      <h2 data-reveal="0.08" style="margin:0; font-family:'Pirata One',serif; font-weight:400; font-size:clamp(56px,8vw,116px); line-height:.92; letter-spacing:.01em;">Vertebra<span style="color:var(--accent);">.</span></h2>
-      <p data-reveal="0.16" style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,18px); line-height:1.7; color:var(--muted);">Um estúdio de tatuagem não pode ter cara de clínica. Identidade dark construída do zero: vídeo de abertura com máscara SVG, tipografia autoral e um preto que não é o preto de todo mundo.</p>
-      <a data-reveal="0.24" href="https://vertebrademo.vercel.app/" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:6px; transition:color .9s, letter-spacing .3s;" style-hover="letter-spacing:.2em; color:var(--accent);">Ver ao vivo <span aria-hidden="true">→</span></a>
+    <div class="copy">
+      <div class="meta" data-reveal><span class="n">04</span><span class="pill">Arquitetura residencial</span></div>
+      <h2 id="t-atelie" class="split h-atelie">Ateliê <em>Margem</em></h2>
+      <p data-reveal style="--d:.1">Arquitetura autoral pede ritmo lento: serifada fina, muito ar e animações sem pressa. O site respira como as casas que o ateliê projeta.</p>
+      <ul class="tags" data-reveal style="--d:.18" aria-label="O que foi feito"><li>Serifada fina</li><li>Muito respiro</li><li>Animações lentas</li></ul>
+      <a class="live" data-reveal style="--d:.26" href="https://remix-ateli-margem-679712491853.us-east1.run.app/" target="_blank" rel="noopener">Ver ao vivo <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
     </div>
   </section>
 
-  <!-- ===== PROJETO 03 — PRESENÇA ===== -->
-  <section data-theme="presenca" data-screen-label="Projeto 03 Presença Lucas Bertoni" style="min-height:100vh; position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:clamp(36px,5vw,80px); align-items:center; padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px); overflow:hidden;">
-    <div aria-hidden="true" style="position:absolute; inset:0; overflow:hidden; pointer-events:none;">
-      <div data-parallax="0.14" style="position:absolute; top:4%; left:-2%; font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(90px,15vw,230px); color:transparent; -webkit-text-stroke:1px rgba(53,210,206,.16); white-space:nowrap; will-change:transform; line-height:1;">FORÇA</div>
-      <div data-parallax="-0.12" style="position:absolute; bottom:2%; right:-4%; font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(90px,15vw,230px); color:transparent; -webkit-text-stroke:1px rgba(237,241,244,.10); white-space:nowrap; will-change:transform; line-height:1;">MÉTODO</div>
+  <!-- ===== 05 MOLDENT ===== -->
+  <section class="proj" id="p-moldent" data-theme="moldent" aria-labelledby="t-moldent">
+    <span class="ghost" aria-hidden="true" data-parallax="0.12" style="font-family:'Playfair Display',serif;font-style:italic">05</span>
+    <div class="copy">
+      <div class="meta" data-reveal><span class="n">05</span><span class="pill">Fotografia editorial</span></div>
+      <h2 id="t-moldent" class="split h-moldent">Moldent<span class="acc">.</span></h2>
+      <p data-reveal style="--d:.1">Fotografia editorial merece palco escuro: serifada clássica, dourado sutil e um grid de fotos com hover que deixa a imagem falar mais alto que a interface.</p>
+      <ul class="tags" data-reveal style="--d:.18" aria-label="O que foi feito"><li>Grid editorial</li><li>Hover nas fotos</li><li>Dourado sutil</li></ul>
+      <a class="live" data-reveal style="--d:.26" href="https://site-demo-fotografos-679712491853.us-east1.run.app/" target="_blank" rel="noopener">Ver ao vivo <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
     </div>
-    <div style="display:flex; flex-direction:column; gap:20px; position:relative;">
-      <div data-reveal="0" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.2em; color:var(--muted);">03</span>
-        <span style="border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif; transition:border-color .9s;">Personal trainer</span>
-      </div>
-      <h2 data-reveal="0.08" style="margin:0; font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(52px,7.4vw,108px); line-height:.95; letter-spacing:-0.01em;">Presença<span style="color:var(--accent);">.</span></h2>
-      <p data-reveal="0.16" style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,18px); line-height:1.7; color:var(--muted);">Site do treinador Lucas Bertoni: vende método, não mensalidade. Palavras gigantes em parallax, seções de transformação e agendamento direto — performance com cara de editorial esportivo.</p>
-      <a data-reveal="0.24" href="https://presen-ademopersnonal.vercel.app/" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:6px; transition:color .9s, letter-spacing .3s;" style-hover="letter-spacing:.2em; color:var(--accent);">Ver ao vivo <span aria-hidden="true">→</span></a>
-    </div>
-    <div style="position:relative;">
-      <div data-parallax="-0.07" style="will-change:transform;">
-        <div style="position:relative; background:#080B10; border:1px solid rgba(53,210,206,.28); border-radius:14px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(0,0,0,.8);">
-          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(237,241,244,.1);">
-            <span style="width:9px; height:9px; border-radius:50%; background:rgba(237,241,244,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(237,241,244,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(237,241,244,.18);"></span>
-            <span style="margin-left:12px; flex:1; max-width:260px; background:rgba(237,241,244,.07); border-radius:6px; padding:4px 12px; font-size:10px; font-family:'Space Grotesk',sans-serif; color:#7C8894; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">presen-ademopersnonal.vercel.app</span>
-          </div>
-          <img src="uploads/presenca.png" alt="Site Presença — Lucas Bertoni" style="display:block; width:100%; height:clamp(300px,34vw,440px); object-fit:cover; object-position:top;">
-        </div>
+    <div class="shot">
+      <div class="par" data-parallax="-0.06">
+        <a class="frame" data-tilt data-cursor href="https://site-demo-fotografos-679712491853.us-east1.run.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="background:#0F0D0B;border:1px solid rgba(201,162,75,.32);color:#EFE9E1">
+          <div class="bar"><i></i><i></i><i></i><span style="color:#9C9186">site-demo-fotografos…run.app</span></div>
+          <picture><source srcset="uploads/moldent.webp" type="image/webp"><img src="uploads/moldent.png" alt="" width="900" height="612" loading="lazy" decoding="async"></picture>
+          <span class="glare"></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== PROJETO 04 — ATELIÊ MARGEM ===== -->
-  <section data-theme="atelie" data-screen-label="Projeto 04 Ateliê Margem" style="min-height:100vh; position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:clamp(36px,5vw,80px); align-items:center; padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px);">
-    <div style="position:relative; order:1;">
-      <div data-parallax="-0.06" style="will-change:transform;">
-        <div style="position:relative; background:#FFFDF9; border:1px solid rgba(59,53,44,.14); border-radius:8px; overflow:hidden; box-shadow:0 30px 60px -28px rgba(59,53,44,.35);">
-          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(59,53,44,.1);">
-            <span style="width:9px; height:9px; border-radius:50%; background:rgba(59,53,44,.14);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(59,53,44,.14);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(59,53,44,.14);"></span>
-            <span style="margin-left:12px; flex:1; max-width:260px; background:rgba(59,53,44,.05); border-radius:6px; padding:4px 12px; font-size:10px; font-family:'Space Grotesk',sans-serif; color:#8C8272; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">remix-ateli-margem…run.app</span>
-          </div>
-          <img src="uploads/atelie-margem.png" alt="Site Ateliê Margem" style="display:block; width:100%; height:clamp(300px,34vw,440px); object-fit:cover; object-position:top;">
-        </div>
+  <!-- ===== 06 LETRINHA ===== -->
+  <section class="proj flip" id="p-letrinha" data-theme="letrinha" aria-labelledby="t-letrinha">
+    <span class="ghost" aria-hidden="true" data-parallax="0.12" style="font-family:'Baloo 2',sans-serif;font-weight:800">06</span>
+    <div class="shot">
+      <div class="par" data-parallax="-0.05">
+        <a class="frame" data-tilt data-cursor href="https://gameletrinhas.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="background:#FFFDF4;border:2px solid #1E1B16;border-radius:6px;color:#1E1B16;box-shadow:10px 10px 0 #1E1B16">
+          <div class="bar" style="border-bottom:2px solid #1E1B16"><i style="opacity:1;background:none;border:1.5px solid #1E1B16"></i><i style="opacity:1;background:none;border:1.5px solid #1E1B16"></i><i style="opacity:1;background:#E85D1F"></i><span style="background:none;border:1.5px solid #1E1B16;border-radius:3px">gameletrinhas.vercel.app</span></div>
+          <picture><source srcset="uploads/letrinha.webp" type="image/webp"><img src="uploads/letrinha.png" alt="" width="908" height="617" loading="lazy" decoding="async"></picture>
+        </a>
       </div>
     </div>
-    <div style="display:flex; flex-direction:column; gap:20px; order:2;">
-      <div data-reveal="0" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.2em; color:var(--muted);">04</span>
-        <span style="border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif; transition:border-color .9s;">Arquitetura residencial</span>
-      </div>
-      <h2 data-reveal="0.08" style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(52px,7.4vw,108px); line-height:.95; letter-spacing:-0.01em;">Ateliê <em style="font-style:italic; color:var(--accent);">Margem</em></h2>
-      <p data-reveal="0.16" style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,18px); line-height:1.7; color:var(--muted);">Arquitetura autoral pede ritmo lento: serifada fina, muito ar e animações sem pressa. O site respira como as casas que o ateliê projeta.</p>
-      <a data-reveal="0.24" href="https://remix-ateli-margem-679712491853.us-east1.run.app/" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:6px; transition:color .9s, letter-spacing .3s;" style-hover="letter-spacing:.2em; color:var(--accent);">Ver ao vivo <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- ===== PROJETO 05 — MOLDENT ===== -->
-  <section data-theme="moldent" data-screen-label="Projeto 05 Moldent Fotografia" style="min-height:100vh; position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:clamp(36px,5vw,80px); align-items:center; padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px);">
-    <div style="display:flex; flex-direction:column; gap:20px;">
-      <div data-reveal="0" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.2em; color:var(--muted);">05</span>
-        <span style="border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif; transition:border-color .9s;">Fotografia editorial</span>
-      </div>
-      <h2 data-reveal="0.08" style="margin:0; font-family:'Playfair Display',serif; font-weight:600; font-size:clamp(52px,7.4vw,108px); line-height:.95; letter-spacing:-0.01em;">Moldent<span style="font-style:italic; color:var(--accent);">.</span></h2>
-      <p data-reveal="0.16" style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,18px); line-height:1.7; color:var(--muted);">Fotografia editorial merece palco escuro: serifada clássica, dourado sutil e um grid de fotos com hover que deixa a imagem falar mais alto que a interface.</p>
-      <a data-reveal="0.24" href="https://site-demo-fotografos-679712491853.us-east1.run.app/" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:6px; transition:color .9s, letter-spacing .3s;" style-hover="letter-spacing:.2em; color:var(--accent);">Ver ao vivo <span aria-hidden="true">→</span></a>
-    </div>
-    <div style="position:relative;">
-      <div data-parallax="-0.07" style="will-change:transform;">
-        <div style="position:relative; background:#0F0D0B; border:1px solid rgba(201,162,75,.3); border-radius:14px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(0,0,0,.8);">
-          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid rgba(239,233,225,.1);">
-            <span style="width:9px; height:9px; border-radius:50%; background:rgba(239,233,225,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(239,233,225,.18);"></span><span style="width:9px; height:9px; border-radius:50%; background:rgba(239,233,225,.18);"></span>
-            <span style="margin-left:12px; flex:1; max-width:260px; background:rgba(239,233,225,.07); border-radius:6px; padding:4px 12px; font-size:10px; font-family:'Space Grotesk',sans-serif; color:#9C9186; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">site-demo-fotografos…run.app</span>
-          </div>
-          <img src="uploads/moldent.png" alt="Site Moldent Fotografia" style="display:block; width:100%; height:clamp(300px,34vw,440px); object-fit:cover; object-position:top;">
-        </div>
-      </div>
+    <div class="copy">
+      <div class="meta" data-reveal><span class="n">06</span><span class="pill">Jogo de palavras · projeto autoral</span></div>
+      <h2 id="t-letrinha" class="sr-only">Letrinha</h2>
+      <ul class="tiles" id="tiles" aria-label="Peças do jogo: toque para virar">
+        <li><button class="tile" type="button" style="--i:0" data-s="ok"><span class="f">L</span><span class="b">L</span></button></li>
+        <li><button class="tile" type="button" style="--i:1" data-s="near"><span class="f">E</span><span class="b">E</span></button></li>
+        <li><button class="tile" type="button" style="--i:2" data-s="ok"><span class="f o">T</span><span class="b">T</span></button></li>
+        <li><button class="tile" type="button" style="--i:3" data-s="no"><span class="f">R</span><span class="b">R</span></button></li>
+        <li><button class="tile" type="button" style="--i:4" data-s="ok"><span class="f">I</span><span class="b">I</span></button></li>
+        <li><button class="tile" type="button" style="--i:5" data-s="near"><span class="f o">N</span><span class="b">N</span></button></li>
+        <li><button class="tile" type="button" style="--i:6" data-s="ok"><span class="f">H</span><span class="b">H</span></button></li>
+        <li><button class="tile" type="button" style="--i:7" data-s="ok"><span class="f">A</span><span class="b">A</span></button></li>
+      </ul>
+      <span class="tiles-hint" data-reveal>Toque nas peças pra jogar ↑</span>
+      <p data-reveal style="--d:.1">Jogo de palavras estilo Termo: modos solo e dueto, estatísticas e tiles com flip. Projeto autoral — a prova de que dá pra ir longe tecnicamente se divertindo.</p>
+      <ul class="tags" data-reveal style="--d:.18" aria-label="O que foi feito"><li>Solo e dueto</li><li>Estatísticas</li><li>Tiles com flip</li></ul>
+      <a class="live" data-reveal style="--d:.26" href="https://gameletrinhas.vercel.app/" target="_blank" rel="noopener">Jogar agora <span class="arr" aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
     </div>
   </section>
 
-  <!-- ===== PROJETO 06 — LETRINHA ===== -->
-  <section data-theme="letrinha" data-screen-label="Projeto 06 Letrinha" style="min-height:100vh; position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:clamp(36px,5vw,80px); align-items:center; padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px);">
-    <div style="position:relative; order:1;">
-      <div data-parallax="-0.06" style="will-change:transform;">
-        <div style="position:relative; background:#FFFDF4; border:2px solid #1E1B16; border-radius:6px; overflow:hidden; box-shadow:8px 8px 0 #1E1B16;">
-          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:2px solid #1E1B16;">
-            <span style="width:9px; height:9px; border-radius:50%; border:1.5px solid #1E1B16;"></span><span style="width:9px; height:9px; border-radius:50%; border:1.5px solid #1E1B16;"></span><span style="width:9px; height:9px; border-radius:50%; background:#E85D1F;"></span>
-            <span style="margin-left:12px; flex:1; max-width:260px; border:1.5px solid #1E1B16; border-radius:3px; padding:3px 12px; font-size:10px; font-family:'Space Grotesk',sans-serif; color:#1E1B16;">gameletrinhas.vercel.app</span>
-          </div>
-          <img src="uploads/letrinha.png" alt="Jogo Letrinha" style="display:block; width:100%; height:clamp(300px,34vw,440px); object-fit:cover; object-position:top;">
-        </div>
-      </div>
+  </div>
+
+  <!-- ===== INTERLÚDIO ===== -->
+  <section class="reel" data-theme="base" aria-labelledby="t-reel">
+    <div class="reel-track" id="reel" aria-hidden="true">
+      <span class="s" style="--c:#FFC61A;font:italic 800 1em 'Archivo',sans-serif;text-transform:uppercase">Ingarandi</span>
+      <span class="o" style="--c:#E5303E;font-family:'Pirata One',serif">Vertebra</span>
+      <span class="s" style="--c:#35D2CE;font:700 1em 'Playfair Display',serif">Presença</span>
+      <span class="o" style="--c:#B9A684;font:italic 500 1em 'Cormorant Garamond',serif">Ateliê Margem</span>
+      <span class="s" style="--c:#C9A24B;font:600 1em 'Playfair Display',serif">Moldent</span>
+      <span class="o" style="--c:#E85D1F;font:800 1em 'Baloo 2',sans-serif">Letrinha</span>
+      <span class="s" style="--c:#FFC61A;font:italic 800 1em 'Archivo',sans-serif;text-transform:uppercase">Ingarandi</span>
+      <span class="o" style="--c:#E5303E;font-family:'Pirata One',serif">Vertebra</span>
     </div>
-    <div style="display:flex; flex-direction:column; gap:20px; order:2;">
-      <div data-reveal="0" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.2em; color:var(--muted);">06</span>
-        <span style="border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-family:'Space Grotesk',sans-serif; transition:border-color .9s;">Jogo de palavras · projeto autoral</span>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; perspective:600px;">
-        <span data-flip="0" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#FFFDF4; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:var(--fg); will-change:transform; transition:border-color .9s, color .9s;">L</span>
-        <span data-flip="0.08" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#FFFDF4; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:var(--fg); will-change:transform; transition:border-color .9s, color .9s;">E</span>
-        <span data-flip="0.16" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#E85D1F; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:#FFFDF4; will-change:transform; transition:border-color .9s;">T</span>
-        <span data-flip="0.24" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#FFFDF4; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:var(--fg); will-change:transform; transition:border-color .9s, color .9s;">R</span>
-        <span data-flip="0.32" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#FFFDF4; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:var(--fg); will-change:transform; transition:border-color .9s, color .9s;">I</span>
-        <span data-flip="0.4" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#E85D1F; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:#FFFDF4; will-change:transform; transition:border-color .9s;">N</span>
-        <span data-flip="0.48" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#FFFDF4; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:var(--fg); will-change:transform; transition:border-color .9s, color .9s;">H</span>
-        <span data-flip="0.56" style="width:clamp(38px,3.6vw,52px); height:clamp(38px,3.6vw,52px); display:flex; align-items:center; justify-content:center; background:#FFFDF4; border:2px solid var(--fg); box-shadow:4px 4px 0 var(--fg); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,1.8vw,24px); color:var(--fg); will-change:transform; transition:border-color .9s, color .9s;">A</span>
-      </div>
-      <p data-reveal="0.16" style="margin:0; max-width:46ch; font-size:clamp(15px,1.4vw,18px); line-height:1.7; color:var(--muted);">Jogo de palavras estilo Termo: modos solo e dueto, estatísticas e tiles com flip. Projeto autoral — a prova de que dá pra ir longe tecnicamente se divertindo.</p>
-      <a data-reveal="0.24" href="https://gameletrinhas.vercel.app/" target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:6px; transition:color .9s, letter-spacing .3s;" style-hover="letter-spacing:.2em; color:var(--accent);">Ver ao vivo <span aria-hidden="true">→</span></a>
-    </div>
+    <h2 id="t-reel" data-reveal>Seis peles. <span>Um só desenvolvedor. A próxima pode ser a do seu negócio.</span></h2>
   </section>
 
-  <!-- ===== COMO EU TRABALHO ===== -->
-  <section data-theme="base" data-screen-label="Como eu trabalho" style="min-height:100vh; position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:clamp(40px,6vh,64px); padding:clamp(80px,12vh,140px) clamp(24px,6vw,96px);">
-    <div style="display:flex; flex-direction:column; gap:16px;">
-      <span data-reveal="0" style="font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent);">De volta ao meu tema — esse sou eu</span>
-      <h2 data-reveal="0.08" style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(38px,5.6vw,80px); line-height:1; letter-spacing:-0.02em;">Como eu trabalho</h2>
+  <!-- ===== PROCESSO ===== -->
+  <section class="sec" id="processo" data-theme="base" aria-labelledby="t-proc">
+    <div class="sec-head">
+      <span class="eyebrow" data-reveal style="color:var(--accent)">De volta ao meu tema — esse sou eu</span>
+      <h2 id="t-proc" data-reveal style="--d:.08">Como eu trabalho</h2>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:clamp(16px,2vw,28px);">
-      <div data-tilt="true" data-reveal="0.1" style="border:1px solid var(--line); border-radius:18px; padding:clamp(24px,2.5vw,36px); display:flex; flex-direction:column; gap:16px; background:color-mix(in oklab, var(--fg) 4%, transparent); transition:border-color .9s, background .9s; will-change:transform;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:var(--accent); letter-spacing:.06em;">01</span>
-        <h3 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(22px,2vw,28px);">Conversa</h3>
-        <p style="margin:0; font-size:15px; line-height:1.7; color:var(--muted);">Primeiro eu entendo o negócio, não só o site. O que te traz cliente? O que te diferencia? O site nasce disso.</p>
-      </div>
-      <div data-tilt="true" data-reveal="0.2" style="border:1px solid var(--line); border-radius:18px; padding:clamp(24px,2.5vw,36px); display:flex; flex-direction:column; gap:16px; background:color-mix(in oklab, var(--fg) 4%, transparent); transition:border-color .9s, background .9s; will-change:transform;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:var(--accent); letter-spacing:.06em;">02</span>
-        <h3 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(22px,2vw,28px);">Construção</h3>
-        <p style="margin:0; font-size:15px; line-height:1.7; color:var(--muted);">Design e código sob medida, sem template. Entrega em dias, não meses — e você acompanha tudo de perto.</p>
-      </div>
-      <div data-tilt="true" data-reveal="0.3" style="border:1px solid var(--line); border-radius:18px; padding:clamp(24px,2.5vw,36px); display:flex; flex-direction:column; gap:16px; background:color-mix(in oklab, var(--fg) 4%, transparent); transition:border-color .9s, background .9s; will-change:transform;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:var(--accent); letter-spacing:.06em;">03</span>
-        <h3 style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(22px,2vw,28px);">Lançamento</h3>
-        <p style="margin:0; font-size:15px; line-height:1.7; color:var(--muted);">Site no ar, rápido, seguro, no seu domínio. E pronto pra crescer: SEO, métricas e suporte de quem fez o código.</p>
-      </div>
-    </div>
+    <ol class="steps" id="steps">
+      <li class="step" data-tilt data-reveal style="--d:.1"><span class="k">01</span><h3>Conversa</h3><p>Primeiro eu entendo o negócio, não só o site. O que te traz cliente? O que te diferencia? O site nasce disso.</p></li>
+      <li class="step" data-tilt data-reveal style="--d:.2"><span class="k">02</span><h3>Construção</h3><p>Design e código sob medida, sem template. Entrega em dias, não meses — e você acompanha tudo de perto.</p></li>
+      <li class="step" data-tilt data-reveal style="--d:.3"><span class="k">03</span><h3>Lançamento</h3><p>Site no ar, rápido, seguro, no seu domínio. E pronto pra crescer: SEO, métricas e suporte de quem fez o código.</p></li>
+    </ol>
   </section>
 
   <!-- ===== SOBRE ===== -->
-  <section data-theme="base" data-screen-label="Sobre" style="position:relative; z-index:1; display:flex; flex-direction:column; gap:clamp(40px,6vh,64px); padding:clamp(60px,10vh,120px) clamp(24px,6vw,96px) clamp(100px,14vh,160px);">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:clamp(32px,4vw,64px); align-items:center;">
-      <div data-reveal="0" style="display:flex; justify-content:center;">
-        <div data-tilt="true" style="width:clamp(180px,22vw,260px); height:clamp(180px,22vw,260px); border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; position:relative; transition:border-color .9s; will-change:transform;" style-hover="border-color:var(--accent);">
-          <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(64px,8vw,100px); color:var(--accent);">W</span>
-          <span style="position:absolute; bottom:10%; right:6%; background:var(--accent); color:#0A0A0B; border-radius:999px; padding:6px 14px; font-size:11px; font-weight:600; font-family:'Space Grotesk',sans-serif; letter-spacing:.08em;">PR · BR</span>
-        </div>
+  <section class="sec" id="sobre" data-theme="base" aria-labelledby="t-sobre">
+    <div class="about">
+      <div class="badge" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#circ">código de verdade · do zero · sob medida · paraná · </textPath></text></svg>
+        <div class="core">W</div>
+        <span class="pr">PR · BR</span>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <h2 data-reveal="0.08" style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,4vw,52px); line-height:1.05; letter-spacing:-0.02em;">Código de verdade,<br>do zero.</h2>
-        <p data-reveal="0.16" style="margin:0; max-width:52ch; font-size:clamp(15px,1.5vw,19px); line-height:1.7; color:var(--muted);">Sou o Willian, desenvolvedor do Paraná. Construo cada projeto do zero — sem WordPress engessado, sem template pago. Se o seu negócio tem personalidade, o seu site também deveria ter.</p>
-      </div>
-    </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:clamp(16px,2vw,28px); border-top:1px solid var(--line); padding-top:clamp(28px,4vh,44px); transition:border-color .9s;">
-      <div data-reveal="0.1" style="display:flex; flex-direction:column; gap:6px;">
-        <span data-count="17" data-suffix="+" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(40px,5vw,64px); color:var(--accent); line-height:1;">0</span>
-        <span style="font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-family:'Space Grotesk',sans-serif;">nichos atendidos</span>
-      </div>
-      <div data-reveal="0.2" style="display:flex; flex-direction:column; gap:6px;">
-        <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(40px,5vw,64px); color:var(--accent); line-height:1;">2 a 7 dias</span>
-        <span style="font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-family:'Space Grotesk',sans-serif;">entrega média</span>
+      <div>
+        <h2 id="t-sobre" data-reveal style="--d:.08">Código de verdade,<br>do zero.</h2>
+        <p data-reveal style="--d:.16">Sou o Willian, desenvolvedor do Paraná. Construo cada projeto do zero — sem WordPress engessado, sem template pago. Se o seu negócio tem personalidade, o seu site também deveria ter.</p>
       </div>
     </div>
+    <ul class="stats">
+      <li data-reveal style="--d:.1"><b data-count="17" data-suffix="+">17+</b><span>nichos atendidos</span></li>
+      <li data-reveal style="--d:.2"><b>2 a 7 dias</b><span>entrega média</span></li>
+    </ul>
   </section>
 
-  <!-- ===== CTA FINAL ===== -->
-  <section data-theme="base" data-screen-label="CTA final" style="min-height:100vh; position:relative; z-index:1; background:var(--accent); color:#0A0A0B; display:flex; flex-direction:column; justify-content:center; padding:clamp(60px,10vh,120px) clamp(24px,6vw,96px) clamp(28px,4vh,48px); transition:background-color .9s;">
-    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:clamp(28px,5vh,48px);">
-      <h2 data-reveal="0" style="margin:0; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(44px,8.6vw,132px); line-height:.96; letter-spacing:-0.03em; max-width:12ch;">Seu negócio merece mais que um Linktree.</h2>
-      <a id="wa-btn" data-reveal="0.15" href="https://wa.me/5541999999999" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:14px; background:#0A0A0B; color:var(--accent); border-radius:999px; padding:clamp(20px,2.4vw,28px) clamp(36px,4vw,56px); font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(17px,1.8vw,22px); text-decoration:none; will-change:transform;">
-        Chamar no WhatsApp <span aria-hidden="true" style="font-size:1.2em;">↗</span>
-      </a>
+  <!-- ===== CTA ===== -->
+  <section class="cta-sec" id="contato" data-theme="base" aria-labelledby="t-cta">
+    <div class="cta-body">
+      <h2 id="t-cta" data-reveal>Seu negócio merece mais que um <s>Linktree</s>.</h2>
+      <div class="btns" data-reveal style="--d:.15">
+        <a id="wa-btn" class="btn btn-dark" href="https://wa.me/5541999999999" target="_blank" rel="noopener">Chamar no WhatsApp <span aria-hidden="true" style="font-size:1.2em">↗</span></a>
+        <a class="btn btn-line" href="mailto:willmendes14@outlook.com?subject=Quero%20um%20site">Mandar e-mail</a>
+      </div>
     </div>
-    <footer style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid rgba(10,10,11,.25); padding-top:22px; font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.06em;">
-      <span style="font-weight:700;">WILLIAN® — © 2026</span>
-      <span style="display:flex; gap:24px;">
-        <a href="https://www.instagram.com/wdsoftware_dev?igsh=Nnd3Z2Vham03N3hx" target="_blank" rel="noopener" style="color:#0A0A0B; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .25s;" style-hover="border-bottom-color:#0A0A0B;">Instagram</a>
-        <a href="mailto:willmendes14@outlook.com" style="color:#0A0A0B; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .25s;" style-hover="border-bottom-color:#0A0A0B;">e-mail</a>
-      </span>
+    <footer class="foot">
+      <span style="font-weight:700">WILLIAN® — © <span id="year">2026</span></span>
+      <nav aria-label="Redes">
+        <a href="https://www.instagram.com/wdsoftware_dev" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:willmendes14@outlook.com">e-mail</a>
+        <a href="#inicio">voltar ao topo ↑</a>
+      </nav>
     </footer>
   </section>
 
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C6F135&quot;,&quot;options&quot;:[&quot;#C6F135&quot;,&quot;#7DF9FF&quot;,&quot;#FF5C1F&quot;,&quot;#FFD400&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tema&quot;},&quot;showPreloader&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tema&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5541999999999&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;}}">
-class Component extends DCLogic {
-  componentDidMount() {
-    const $ = (s, c) => (c || document).querySelector(s);
-    const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
-    const fine = window.matchMedia('(pointer:fine)').matches;
-    const ease = 'cubic-bezier(.22,1,.36,1)';
-    const root = $('#site-root');
-    if (!root) return;
+</main>
 
-    // ---------- props ----------
-    const accent = this.props.accent ?? '#C6F135';
-    const wa = this.props.whatsapp ?? '5541999999999';
-    const waBtn = $('#wa-btn');
-    if (waBtn) waBtn.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Oi Willian! Quero um site pro meu negócio.');
+<script>
+(() => {
+  'use strict';
+  /* ---------- ajustes ---------- */
+  const WHATSAPP = '5541999999999'; // TODO: trocar pelo número real (só dígitos, com DDI 55 e DDD)
+  const WA_TEXT = 'Oi Willian! Quero um site pro meu negócio.';
 
-    // ---------- themes ----------
-    const THEMES = {
-      base:     { bg: '#0A0A0B', fg: '#F4F4EF', muted: '#9A9A93', accent: accent,    line: 'rgba(244,244,239,.14)' },
-      burger:   { bg: '#241305', fg: '#FBEFDC', muted: '#B08D5E', accent: '#FFC61A', line: 'rgba(251,239,220,.18)' },
-      vertebra: { bg: '#0B0405', fg: '#EAE0DB', muted: '#8E7A76', accent: '#E5303E', line: 'rgba(234,224,219,.16)' },
-      presenca: { bg: '#0B0E14', fg: '#EDF1F4', muted: '#7C8894', accent: '#35D2CE', line: 'rgba(237,241,244,.15)' },
-      atelie:   { bg: '#F1EAE0', fg: '#3B352C', muted: '#8C8272', accent: '#8A7A5C', line: 'rgba(59,53,44,.20)' },
-      moldent:  { bg: '#151210', fg: '#EFE9E1', muted: '#9C9186', accent: '#C9A24B', line: 'rgba(239,233,225,.15)' },
-      letrinha: { bg: '#FAF4E4', fg: '#1E1B16', muted: '#6E6552', accent: '#E85D1F', line: 'rgba(30,27,22,.24)' }
-    };
-    const PROJECTS = {
-      burger:   { num: '01', label: 'INGARANDI BURGER' },
-      vertebra: { num: '02', label: 'VERTEBRA' },
-      presenca: { num: '03', label: 'PRESENÇA' },
-      atelie:   { num: '04', label: 'ATELIÊ MARGEM' },
-      moldent:  { num: '05', label: 'MOLDENT' },
-      letrinha: { num: '06', label: 'LETRINHA' }
-    };
-    const counterEl = $('#skin-counter'), counterNum = $('#skin-num'), counterName = $('#skin-name');
-    let current = '';
-    const setTheme = (name) => {
-      if (!name || name === current) return;
-      current = name;
-      const t = THEMES[name] || THEMES.base;
-      root.style.setProperty('--bg', t.bg);
-      root.style.setProperty('--fg', t.fg);
-      root.style.setProperty('--muted', t.muted);
-      root.style.setProperty('--accent', t.accent);
-      root.style.setProperty('--line', t.line);
-      $$('.tx').forEach(el => { el.style.opacity = el.dataset.tx === name ? '1' : '0'; });
-      const meta = PROJECTS[name];
-      if (meta && counterEl) {
-        counterNum.textContent = meta.num;
-        counterName.textContent = meta.label;
-        counterEl.style.opacity = '1';
-        counterEl.style.transform = 'translateY(0)';
-      } else if (counterEl) {
-        counterEl.style.opacity = '0';
-        counterEl.style.transform = 'translateY(10px)';
-      }
-    };
-    setTheme('base');
-    const tio = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setTheme(e.target.dataset.theme); });
-    }, { threshold: 0.42 });
-    $$('[data-theme]').forEach(s => tio.observe(s));
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const html = document.documentElement;
+  const body = document.body;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let reduced = rm.matches;
+  rm.addEventListener?.('change', e => { reduced = e.matches; });
 
-    // ---------- reveal on scroll ----------
-    const vh = window.innerHeight;
-    const reveals = $$('[data-reveal]');
-    reveals.forEach(el => {
-      if (el.getBoundingClientRect().top < vh * 0.9) return; // already visible: leave as-is
-      el.dataset.hidden = '1';
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.filter = 'blur(10px)';
-    });
-    const rio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        rio.unobserve(el);
-        if (!el.dataset.hidden) return;
-        const d = parseFloat(el.dataset.reveal || '0');
-        el.style.transition = 'opacity .9s ' + ease + ' ' + d + 's, transform .9s ' + ease + ' ' + d + 's, filter .9s ' + ease + ' ' + d + 's';
-        requestAnimationFrame(() => {
-          el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
-          el.style.filter = 'blur(0px)';
-        });
-        setTimeout(() => { el.style.transition = ''; el.style.filter = ''; }, (d + 1) * 1000 + 100);
-      });
-    }, { threshold: 0.18 });
-    reveals.forEach(el => rio.observe(el));
+  const wa = $('#wa-btn');
+  if (wa) wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(WA_TEXT);
+  const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 
-    // ---------- letter-tile flip (Letrinha) ----------
-    const flips = $$('[data-flip]');
-    flips.forEach(el => {
-      if (el.getBoundingClientRect().top < vh * 0.9) return;
-      el.dataset.hiddenFlip = '1';
-      el.style.transform = 'rotateX(90deg)';
-      el.style.opacity = '0';
-    });
-    const fio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        fio.unobserve(el);
-        if (!el.dataset.hiddenFlip) return;
-        const d = parseFloat(el.dataset.flip || '0');
-        el.style.transition = 'transform .7s ' + ease + ' ' + d + 's, opacity .5s ' + ease + ' ' + d + 's';
-        requestAnimationFrame(() => {
-          el.style.transform = 'rotateX(0deg)';
-          el.style.opacity = '1';
-        });
-      });
-    }, { threshold: 0.4 });
-    flips.forEach(el => fio.observe(el));
+  /* ---------- peles ---------- */
+  const THEMES = {
+    base:     { bg:'#0A0A0B', fg:'#F4F4EF', muted:'#9A9A93', accent:'#C6F135', line:'rgba(244,244,239,.14)' },
+    burger:   { bg:'#241305', fg:'#FBEFDC', muted:'#B9966A', accent:'#FFC61A', line:'rgba(251,239,220,.18)', num:'01', label:'INGARANDI BURGER' },
+    vertebra: { bg:'#0B0405', fg:'#EAE0DB', muted:'#9A8682', accent:'#E5303E', line:'rgba(234,224,219,.16)', num:'02', label:'VERTEBRA' },
+    presenca: { bg:'#0B0E14', fg:'#EDF1F4', muted:'#8793A0', accent:'#35D2CE', line:'rgba(237,241,244,.15)', num:'03', label:'PRESENÇA' },
+    atelie:   { bg:'#F1EAE0', fg:'#3B352C', muted:'#6F6658', accent:'#8A7A5C', line:'rgba(59,53,44,.20)', num:'04', label:'ATELIÊ MARGEM' },
+    moldent:  { bg:'#151210', fg:'#EFE9E1', muted:'#A49A8F', accent:'#C9A24B', line:'rgba(239,233,225,.15)', num:'05', label:'MOLDENT' },
+    letrinha: { bg:'#FAF4E4', fg:'#1E1B16', muted:'#6E6552', accent:'#E85D1F', line:'rgba(30,27,22,.24)', num:'06', label:'LETRINHA' }
+  };
+  const ORDER = ['burger','vertebra','presenca','atelie','moldent','letrinha'];
+  const metaTheme = $('meta[name="theme-color"]');
+  const wipes = $('#wipes');
+  const counter = $('#counter'), cNum = $('#c-num'), cName = $('#c-name'), cBar = $('#c-bar');
+  const live = $('#skin-live');
+  const rail = $('#rail');
+  let current = 'base', scrollTheme = 'base', previewing = false;
 
-    // ---------- hero word reveal ----------
-    const words = $$('[data-word]');
-    words.forEach(w => {
-      w.style.opacity = '0';
-      w.style.transform = 'translateY(34px)';
-      w.style.filter = 'blur(12px)';
-    });
-    const revealHero = () => {
-      words.forEach(w => {
-        const i = parseFloat(w.dataset.word || '0');
-        w.style.transition = 'opacity .8s ' + ease + ' ' + (i * 0.09) + 's, transform .8s ' + ease + ' ' + (i * 0.09) + 's, filter .8s ' + ease + ' ' + (i * 0.09) + 's';
-        requestAnimationFrame(() => {
-          w.style.opacity = '1';
-          w.style.transform = 'translateY(0)';
-          w.style.filter = 'blur(0px)';
-        });
-      });
-    };
+  const applyVars = (t) => {
+    for (const k of ['bg','fg','muted','accent','line']) html.style.setProperty('--' + k, t[k]);
+    metaTheme && metaTheme.setAttribute('content', t.bg);
+  };
 
-    // ---------- preloader ----------
-    const pl = $('#preloader');
-    const letters = $$('[data-pl]');
-    const showPl = this.props.showPreloader ?? true;
-    if (!showPl || sessionStorage.getItem('wl-preloader-seen')) {
-      if (pl) pl.style.display = 'none';
-      revealHero();
+  function setTheme(name, origin) {
+    if (!THEMES[name] || name === current) return;
+    const prev = current; current = name;
+    const t = THEMES[name];
+    $$('.tx').forEach(el => el.classList.toggle('on', el.dataset.tx === name));
+
+    if (reduced || !wipes || !('animate' in Element.prototype)) {
+      applyVars(t);
     } else {
-      sessionStorage.setItem('wl-preloader-seen', '1');
-      letters.forEach((l, i) => {
-        l.style.display = 'inline-block';
-        l.style.transform = 'translateY(110%)';
-        l.style.transition = 'transform .6s ' + ease + ' ' + (i * 0.05) + 's';
-        requestAnimationFrame(() => { l.style.transform = 'translateY(0)'; });
-      });
-      setTimeout(() => {
-        pl.style.opacity = '0';
-        pl.style.visibility = 'hidden';
-        revealHero();
-        setTimeout(() => { pl.style.display = 'none'; }, 750);
-      }, 1300);
-    }
-
-    // ---------- custom cursor ----------
-    if (fine) {
-      const st = document.createElement('style');
-      st.textContent = '#site-root, #site-root * { cursor: none !important; }';
-      document.head.appendChild(st);
-      const dot = $('#cur-dot'), ring = $('#cur-ring');
-      dot.style.opacity = '1'; ring.style.opacity = '1';
-      let mx = innerWidth / 2, my = innerHeight / 2;
-      let dx = mx, dy = my, rx = mx, ry = my, sc = 1, cs = 1;
-      addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        const t = e.target && e.target.closest ? e.target.closest('a,button,[data-tilt]') : null;
-        sc = t ? 2.1 : 1;
-      }, { passive: true });
-      const loop = () => {
-        dx += (mx - dx) * 0.42; dy += (my - dy) * 0.42;
-        rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
-        cs += (sc - cs) * 0.14;
-        dot.style.transform = 'translate(' + (dx - 3) + 'px,' + (dy - 3) + 'px)';
-        ring.style.transform = 'translate(' + (rx - 18) + 'px,' + (ry - 18) + 'px) scale(' + cs.toFixed(3) + ')';
-        requestAnimationFrame(loop);
+      // cortina circular: a nova cor nasce de um ponto e cobre a tela
+      $$('.wipe', wipes).forEach(w => w.getAnimations().forEach(a => a.finish()));
+      const x = origin ? origin.x : innerWidth / 2;
+      const y = origin ? origin.y : (origin === null ? 0 : innerHeight);
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const w = document.createElement('div');
+      w.className = 'wipe';
+      w.style.background = t.bg;
+      wipes.appendChild(w);
+      body.classList.add('wiping');
+      // texto e acentos trocam junto com a cortina
+      for (const k of ['fg','muted','accent','line']) html.style.setProperty('--' + k, t[k]);
+      metaTheme && metaTheme.setAttribute('content', t.bg);
+      const anim = w.animate(
+        [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }],
+        { duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }
+      );
+      anim.onfinish = () => {
+        html.style.setProperty('--bg', t.bg);
+        requestAnimationFrame(() => { w.remove(); if (!wipes.children.length) body.classList.remove('wiping'); });
       };
-      loop();
     }
 
-    // ---------- parallax ----------
-    const pxEls = $$('[data-parallax]');
-    if (pxEls.length) {
-      const pp = () => {
-        const h = window.innerHeight;
-        pxEls.forEach(el => {
-          const r = el.parentElement.getBoundingClientRect();
-          if (r.bottom < -100 || r.top > h + 100) return;
-          const off = (r.top + r.height / 2 - h / 2) * parseFloat(el.dataset.parallax || '-0.07');
-          el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
-        });
-        requestAnimationFrame(pp);
-      };
-      pp();
+    if (t.num) {
+      cNum.textContent = t.num; cName.textContent = t.label;
+      counter.classList.add('on'); rail.classList.add('on');
+    } else if (!previewing) {
+      counter.classList.remove('on'); rail.classList.remove('on');
     }
+    $$('a', rail).forEach(a => a.classList.toggle('active', a.dataset.k === name));
+    if (!previewing && live) live.textContent = t.label ? 'Pele do projeto ' + t.label : 'Pele do Willian';
+  }
+  applyVars(THEMES.base);
 
-    // ---------- 3D tilt ----------
-    if (fine) {
-      $$('[data-tilt]').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transition = 'transform .12s ease-out';
-          card.style.transform = 'perspective(750px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg) translateY(-4px)';
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transition = 'transform .7s ' + ease;
-          card.style.transform = 'none';
-        });
-      });
+  // qual seção ocupa a linha do meio da tela
+  let lastY = scrollY, dirDown = true;
+  const sections = $$('[data-theme]');
+  const tio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      scrollTheme = e.target.dataset.theme;
+      if (!previewing) setTheme(scrollTheme, dirDown ? { x: innerWidth / 2, y: innerHeight } : { x: innerWidth / 2, y: 0 });
+    });
+  }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => tio.observe(s));
+
+  /* ---------- seletor de peles no topo ---------- */
+  const sw = $$('.sw');
+  const hint = $('#skins-hint');
+  const hintDefault = hint.innerHTML;
+  const centerOf = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  sw.forEach(b => {
+    const k = b.dataset.skin;
+    const preview = () => { previewing = true; sw.forEach(o => o.setAttribute('aria-pressed', o === b)); setTheme(k, centerOf(b)); hint.innerHTML = 'Vestindo <b>' + b.dataset.name + '</b>. Clique pra ver o projeto.'; };
+    if (fine.matches) {
+      b.addEventListener('mouseenter', preview);
+      b.addEventListener('focus', preview);
     }
+    b.addEventListener('click', () => {
+      previewing = false;
+      sw.forEach(o => o.setAttribute('aria-pressed', 'false'));
+      $('#p-' + k).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+  const list = $('.skins-list');
+  const endPreview = () => {
+    if (!previewing) return;
+    previewing = false;
+    sw.forEach(o => o.setAttribute('aria-pressed', 'false'));
+    hint.innerHTML = hintDefault;
+    const c = centerOf(list);
+    setTheme(scrollTheme, c);
+    if (!THEMES[scrollTheme].num) { counter.classList.remove('on'); rail.classList.remove('on'); }
+  };
+  list.addEventListener('mouseleave', endPreview);
+  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) endPreview(); });
+  if (!fine.matches) hint.innerHTML = '<b>Toque</b> numa cor pra pular direto pro projeto.';
 
-    // ---------- count-up ----------
-    const cio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        cio.unobserve(e.target);
-        const el = e.target;
-        const end = parseFloat(el.dataset.count);
-        const suf = el.dataset.suffix || '';
-        const t0 = performance.now();
-        const step = (t) => {
-          const p = Math.min(1, (t - t0) / 1400);
-          const k = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(end * k) + suf;
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
+  /* ---------- títulos letra a letra ---------- */
+  function splitEl(el) {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    const walk = node => {
+      Array.from(node.childNodes).forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            for (const ch of part) {
+              const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch;
+              s.style.setProperty('--i', i++); s.style.setProperty('--r', Math.random().toFixed(2));
+              w.appendChild(s);
+            }
+            frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
       });
-    }, { threshold: 0.6 });
-    $$('[data-count]').forEach(el => cio.observe(el));
+    };
+    walk(el);
+  }
+  $$('.split').forEach(splitEl);
 
-    // ---------- magnetic CTA button ----------
-    if (fine && waBtn) {
-      waBtn.addEventListener('mousemove', e => {
-        const r = waBtn.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        waBtn.style.transition = 'transform .1s ease-out';
-        waBtn.style.transform = 'translate(' + (x * 0.3).toFixed(1) + 'px,' + (y * 0.3).toFixed(1) + 'px)';
-      });
-      waBtn.addEventListener('mouseleave', () => {
-        waBtn.style.transition = 'transform .55s cubic-bezier(.2,.9,.2,1.4)';
-        waBtn.style.transform = 'translate(0,0)';
-      });
-    }
+  /* ---------- aparições ---------- */
+  const rio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      rio.unobserve(el);
+      if (el.matches('.split,.tiles')) el.classList.add('go'); else el.classList.add('in');
+      if (el.matches('.tiles')) setTimeout(() => el.classList.add('done'), 1400);
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  $$('[data-reveal],.split,.tiles,.shot').forEach(el => rio.observe(el));
+
+  /* ---------- Letrinha jogável ---------- */
+  $$('.tile').forEach(t => t.addEventListener('click', () => {
+    t.classList.toggle('turned');
+    const s = { ok: 'letra certa no lugar certo', near: 'letra existe em outro lugar', no: 'letra não existe' }[t.dataset.s];
+    t.setAttribute('aria-label', t.classList.contains('turned') ? t.textContent[0] + ': ' + s : t.textContent[0]);
+  }));
+  $$('.tile').forEach(t => t.setAttribute('aria-label', t.textContent[0]));
+
+  /* ---------- preloader ---------- */
+  const pl = $('#preloader');
+  const start = () => { html.classList.add('ready'); };
+  let seen = false;
+  try { seen = sessionStorage.getItem('wl-pl') === '1'; sessionStorage.setItem('wl-pl', '1'); } catch (_) {}
+  if (reduced || seen) { pl.remove(); requestAnimationFrame(start); }
+  else {
+    setTimeout(() => { pl.classList.add('done'); start(); setTimeout(() => pl.remove(), 700); }, 1350);
   }
 
-  renderVals() {
-    return {};
+  /* ---------- topo que some ao descer ---------- */
+  const top = $('#top');
+
+  /* ---------- parallax + progresso (um só laço por rolagem) ---------- */
+  const px = $$('[data-parallax]');
+  const reel = $('#reel');
+  const steps = $('#steps');
+  const railLinks = $$('a', rail);
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const h = innerHeight, y = scrollY;
+    dirDown = y >= lastY;
+    top.classList.toggle('scrolled', y > 40);
+    top.classList.toggle('hide', y > h * 0.8 && dirDown && y - lastY > 2);
+    lastY = y;
+
+    if (!reduced) {
+      for (const el of px) {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > h + 200) continue;
+        const off = (r.top + r.height / 2 - h / 2) * parseFloat(el.dataset.parallax);
+        el.style.transform = el.classList.contains('ghost') ? `translate3d(0,calc(-50% + ${off.toFixed(1)}px),0)` : `translate3d(0,${off.toFixed(1)}px,0)`;
+      }
+      if (reel) {
+        const r = reel.parentElement.getBoundingClientRect();
+        if (r.top < h && r.bottom > 0) {
+          const p = (h - r.top) / (h + r.height);
+          reel.style.transform = `translate3d(${(-p * (reel.scrollWidth - innerWidth * .6)).toFixed(1)}px,0,0)`;
+        }
+      }
+    }
+    if (steps) {
+      const r = steps.getBoundingClientRect();
+      steps.style.setProperty('--p', Math.min(1, Math.max(0, (h * .85 - r.top) / (h * .5))).toFixed(3));
+    }
+    // progresso dentro de cada projeto
+    ORDER.forEach((k, i) => {
+      const s = document.getElementById('p-' + k);
+      const r = s.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (h / 2 - r.top) / r.height));
+      railLinks[i].style.setProperty('--p', p.toFixed(3));
+      if (k === current) cBar.style.setProperty('--p', p.toFixed(3));
+    });
   }
-}
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  frame();
+  $$('.ghost').forEach(g => { g.style.transform = 'translate3d(0,-50%,0)'; });
+  frame();
+
+  /* ---------- contadores ---------- */
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      if (reduced) return;
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+      const t0 = performance.now();
+      const step = t => {
+        const p = Math.min(1, (t - t0) / 1400), k = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(end * k) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = '0' + suf;
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* ---------- só com mouse: cursor, inclinação, botão magnético ---------- */
+  if (fine.matches && !reduced) {
+    html.classList.add('has-cursor');
+    const dot = $('#cur-dot'), ring = $('#cur-ring');
+    let mx = innerWidth / 2, my = innerHeight / 2, dx = mx, dy = my, rx = mx, ry = my, running = false;
+    const loop = () => {
+      dx += (mx - dx) * .45; dy += (my - dy) * .45;
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      dot.style.transform = `translate3d(${dx}px,${dy}px,0)`;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      if (Math.abs(mx - rx) + Math.abs(my - ry) > .3) requestAnimationFrame(loop); else running = false;
+    };
+    addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      const t = e.target.closest ? e.target : null;
+      const lab = t && t.closest('[data-cursor]');
+      const hov = t && t.closest('a,button,[data-tilt]');
+      ring.classList.toggle('label', !!lab);
+      ring.classList.toggle('hover', !lab && !!hov);
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => html.classList.remove('has-cursor'));
+    document.addEventListener('mouseenter', () => html.classList.add('has-cursor'));
+
+    $$('[data-tilt]').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.transition = 'transform .15s ease-out';
+        card.style.transform = `perspective(900px) rotateX(${((.5 - y) * 7).toFixed(2)}deg) rotateY(${((x - .5) * 9).toFixed(2)}deg) translateY(-4px)`;
+        card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transition = '';
+        card.style.transform = '';
+      });
+    });
+
+    $$('.btn').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transition = 'transform .1s ease-out';
+        b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .25).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`;
+      });
+      b.addEventListener('pointerleave', () => {
+        b.style.transition = 'transform .6s cubic-bezier(.2,.9,.2,1.4)';
+        b.style.transform = '';
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
