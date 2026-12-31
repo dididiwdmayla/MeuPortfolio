@@ -63,7 +63,7 @@ a{color:inherit}
 .noise{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.45'/></svg>")}
 .blob{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);will-change:transform;animation:blob 20s ease-in-out infinite alternate}
 @keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}100%{transform:translate(-20px,24px) scale(.94)}}
-.wipe{position:absolute;border-radius:50%;transform:scale(0);will-change:transform}
+.wipe{position:absolute;width:256px;height:256px;margin:-128px 0 0 -128px;border-radius:50%;transform:scale(0);will-change:transform;backface-visibility:hidden}
 
 /* ---------- preloader ---------- */
 #preloader{position:fixed;inset:0;z-index:150;background:#0A0A0B;display:flex;align-items:center;justify-content:center;transition:opacity .6s var(--ease-io),visibility .6s}
@@ -692,10 +692,10 @@ main{position:relative;z-index:1}
       const r = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 2;
       const w = document.createElement('div');
       w.className = 'wipe';
-      w.style.cssText = `width:${r * 2}px;height:${r * 2}px;left:${x - r}px;top:${y - r}px;background:${t.bg}`;
+      w.style.cssText = `left:${x}px;top:${y}px;background:${t.bg}`;  // disco pequeno, ampliado pela GPU
       wipes.appendChild(w);
       metaTheme && metaTheme.setAttribute('content', t.bg);
-      const anim = w.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
+      const anim = w.animate([{ transform: 'scale(0)' }, { transform: `scale(${(r / 128).toFixed(3)})` }],
         { duration: 720, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
       let swapped = false;
       const swap = () => { if (swapped) return; swapped = true; for (const k of ['fg','muted','accent','line']) html.style.setProperty('--' + k, t[k]); };
