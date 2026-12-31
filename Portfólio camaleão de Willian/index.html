@@ -80,11 +80,11 @@ a{color:inherit}
 .cursor{position:fixed;top:0;left:0;z-index:120;pointer-events:none;opacity:0;transition:opacity .3s}
 .has-cursor .cursor{opacity:1}
 #cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent)}
-#cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid var(--fg);display:flex;align-items:center;justify-content:center;
+#cur-ring{mix-blend-mode:difference;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;
   transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .35s,border-color .6s}
 #cur-ring span{font:600 11px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--bg);opacity:0;transition:opacity .2s;white-space:nowrap}
 #cur-ring.hover{width:64px;height:64px;margin:-32px 0 0 -32px}
-#cur-ring.label{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--accent);border-color:var(--accent)}
+#cur-ring.label{mix-blend-mode:normal;width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--accent);border-color:var(--accent)}
 #cur-ring.label span{opacity:1}
 .has-cursor, .has-cursor *{cursor:none!important}
 
@@ -109,7 +109,7 @@ a{color:inherit}
 .rail a i{position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--p,0));background:var(--c)}
 .rail a span{position:absolute;right:16px;top:50%;transform:translate(8px,-50%);opacity:0;white-space:nowrap;font:600 11px/1 var(--f-ui);letter-spacing:.16em;color:var(--fg);transition:opacity .25s,transform .25s var(--ease);pointer-events:none}
 .rail:hover a span,.rail a:focus-visible span{opacity:.55;transform:translate(0,-50%)}
-.rail a.active span{opacity:1!important;transform:translate(0,-50%)}
+.rail:hover a.active span{opacity:1}
 .rail a{overflow:visible}
 .rail a i{border-radius:4px}
 @media (max-width:900px){.rail{display:none}}
@@ -162,15 +162,15 @@ main{position:relative;z-index:1}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* baralho de projetos no hero (telas largas) */
-.deck{position:absolute;right:var(--pad-x);top:52%;width:min(34vw,520px);aspect-ratio:3/2;transform:translateY(-50%);perspective:1400px;display:none}
-@media (min-width:1180px){.deck{display:block}}
+.deck{position:absolute;right:var(--pad-x);top:50%;width:min(29vw,470px);aspect-ratio:3/2;transform:translateY(-50%);perspective:1400px;display:none}
+@media (min-width:1180px){.deck{display:block}.hero h1{font-size:clamp(44px,6.6vw,116px)}.hero p.lead{max-width:44ch}}
 .card{position:absolute;inset:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
-  transform:translate3d(calc(var(--k)*-22px),calc(var(--k)*-16px),calc(var(--k)*-40px)) rotate(calc(-6deg + var(--k)*2.4deg));
+  transform:translate3d(calc(var(--k)*-12px),calc(var(--k)*-12px),calc(var(--k)*-40px)) rotate(calc(-5deg + var(--k)*2deg));
   transition:transform .8s var(--ease),opacity .6s,filter .6s;background:#111}
 .card img{width:100%;height:100%;object-fit:cover;object-position:top}
 .js .deck .card{opacity:0}
 .ready .deck .card{opacity:1;transition-delay:0s,calc(.9s + var(--k)*80ms),0s}
-.deck:hover .card{transform:translate3d(calc((var(--k) - 2.5)*46px),calc((var(--k) - 2.5)*-10px),0) rotate(calc((var(--k) - 2.5)*5deg))}
+.deck:hover .card{transform:translate3d(calc((var(--k) - 2.5)*-26px),calc((var(--k) - 2.5)*-8px),0) rotate(calc((var(--k) - 2.5)*4deg))}
 .deck.focus .card{filter:brightness(.45) blur(2px)}
 .deck.focus .card.on{filter:none;z-index:9;transform:translate3d(0,0,80px) rotate(0) scale(1.06)}
 
@@ -202,12 +202,12 @@ main{position:relative;z-index:1}
 .frame .bar i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.22}
 .frame .bar span{margin-left:12px;flex:1;max-width:280px;border-radius:6px;padding:5px 12px;font:500 10px/1.2 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in oklab,currentColor 9%,transparent)}
 .frame picture,.frame img{display:block;width:100%}
-.frame img{aspect-ratio:3/2;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
+.frame img{height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
 .frame:hover img{transform:scale(1.035)}
 .frame .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.16),transparent 40%);opacity:0;transition:opacity .4s}
 .frame:hover .glare{opacity:1}
 .js .shot .frame{clip-path:inset(12% 12% 12% 12% round 14px);opacity:.001;transition:clip-path 1.2s var(--ease),opacity .6s,transform .8s var(--ease)}
-.js .shot.in .frame{clip-path:inset(0 0 0 0 round 14px);opacity:1}
+.js .shot.in .frame{clip-path:inset(-80px -80px -80px -80px round 14px);opacity:1}
 
 @media (max-width:900px){
   .proj{grid-template-columns:1fr;min-height:auto;gap:36px;padding:clamp(80px,12vh,120px) var(--pad-x)}
@@ -290,7 +290,7 @@ main{position:relative;z-index:1}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
 .badge{position:relative;width:clamp(200px,24vw,300px);aspect-ratio:1;margin:auto}
 .badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
-.badge svg text{font:600 9.5px var(--f-ui);letter-spacing:3.2px;fill:var(--muted);text-transform:uppercase}
+.badge svg text{font:600 9.5px var(--f-ui);fill:var(--muted);text-transform:uppercase}
 .badge .core{position:absolute;inset:18%;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 clamp(64px,8vw,104px)/1 var(--f-ui);color:var(--accent)}
 .badge .pr{position:absolute;bottom:12%;right:8%;background:var(--accent);color:#0A0A0B;border-radius:999px;padding:7px 14px;font:600 11px/1 var(--f-ui);letter-spacing:.08em}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -340,7 +340,7 @@ main{position:relative;z-index:1}
     <div class="blob" style="bottom:-14%;right:-6%;width:40vw;height:40vw;background:rgba(228,86,15,.18)"></div>
     <div class="blob" style="top:10%;left:-10%;width:26vw;height:26vw;background:rgba(255,198,26,.08);animation-duration:26s"></div>
   </div>
-  <div class="tx" data-tx="vertebra" style="background:radial-gradient(60% 50% at 50% 0%,rgba(229,48,62,.16),transparent 70%)"><div class="noise" style="opacity:.55"></div></div>
+  <div class="tx" data-tx="vertebra" style="background:radial-gradient(60% 50% at 50% 0%,rgba(229,48,62,.16),transparent 70%)"><div class="noise" style="opacity:.32"></div></div>
   <div class="tx" data-tx="presenca" style="background-image:repeating-linear-gradient(90deg,rgba(237,241,244,.045) 0 1px,transparent 1px 130px)"><div style="position:absolute;inset:0;background:radial-gradient(55% 45% at 75% 0%,rgba(53,210,206,.11),transparent 70%)"></div></div>
   <div class="tx" data-tx="atelie" style="background:radial-gradient(60% 50% at 50% 10%,rgba(255,255,255,.55),transparent 75%)"></div>
   <div class="tx" data-tx="moldent" style="background:radial-gradient(50% 40% at 80% 8%,rgba(201,162,75,.12),transparent 70%)"><div class="noise" style="opacity:.4"></div></div>
@@ -592,7 +592,7 @@ main{position:relative;z-index:1}
   <section class="sec" id="sobre" data-theme="base" aria-labelledby="t-sobre">
     <div class="about">
       <div class="badge" data-reveal aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#circ">código de verdade · do zero · sob medida · paraná · </textPath></text></svg>
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#circ" textLength="535" lengthAdjust="spacing">código de verdade · do zero · sob medida · paraná ·</textPath></text></svg>
         <div class="core">W</div>
         <span class="pr">PR · BR</span>
       </div>
@@ -880,7 +880,7 @@ main{position:relative;z-index:1}
       const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
       const t0 = performance.now();
       const step = t => {
-        const p = Math.min(1, (t - t0) / 1400), k = 1 - Math.pow(1 - p, 3);
+        const p = Math.min(1, Math.max(0, (t - t0) / 1400)), k = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(end * k) + suf;
         if (p < 1) requestAnimationFrame(step);
       };
