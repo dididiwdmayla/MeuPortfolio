@@ -58,8 +58,10 @@ a{color:inherit}
 
 /* ---------- camadas fixas: textura por pele + cortina de troca ---------- */
 .layers{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict}
-.tx{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease-io);contain:strict}
-.tx.on{opacity:1}
+/* a textura nova só entra depois que a cortina termina, num fade curto de uma camada só;
+   a antiga some na hora, já escondida pela cortina */
+.tx{position:absolute;inset:0;opacity:0;contain:strict}
+.tx.on{opacity:1;transition:opacity .35s var(--ease-io)}
 .noise{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.45'/></svg>")}
 .blob{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);will-change:transform;animation:blob 20s ease-in-out infinite alternate}
 @keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}100%{transform:translate(-20px,24px) scale(.94)}}
@@ -162,8 +164,10 @@ main{position:relative;z-index:1}
 
 /* baralho de projetos no hero (telas largas) */
 .deck{position:absolute;right:var(--pad-x);top:50%;width:min(29vw,470px);aspect-ratio:3/2;transform:translateY(-50%);perspective:1400px;display:none}
+/* sombra larga do baralho: parada, desenhada uma vez (a sombra borrada em cada card pesava a cada quadro) */
+.deck::before{content:"";position:absolute;left:2%;right:2%;bottom:-16%;height:34%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);pointer-events:none}
 @media (min-width:1180px){.deck{display:block}.hero h1{font-size:clamp(44px,6.6vw,116px)}.hero p.lead{max-width:44ch}}
-.card{position:absolute;inset:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
+.card{position:absolute;inset:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 34px -20px rgba(0,0,0,.7);
   transform:translate3d(calc(var(--k)*-12px),calc(var(--k)*-12px),calc(var(--k)*-40px)) rotate(calc(-5deg + var(--k)*2deg));
   transition:transform .8s var(--ease),opacity .6s;background:#111;will-change:transform}
 .card img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -334,7 +338,6 @@ main{position:relative;z-index:1}
 
 <!-- texturas por pele + cortina da troca -->
 <div class="layers" aria-hidden="true">
-  <div id="wipes"></div>
   <div class="tx" data-tx="base" style="background:radial-gradient(70% 55% at 70% -10%,rgba(198,241,53,.09),transparent 70%)"></div>
   <div class="tx" data-tx="burger" style="background:radial-gradient(55% 45% at 15% 15%,rgba(255,198,26,.13),transparent 70%)">
     <div class="blob" style="bottom:-24%;right:-14%;width:60vw;height:60vw;--c:rgba(228,86,15,.26)"></div>
@@ -345,6 +348,7 @@ main{position:relative;z-index:1}
   <div class="tx" data-tx="atelie" style="background:radial-gradient(60% 50% at 50% 10%,rgba(255,255,255,.55),transparent 75%)"></div>
   <div class="tx" data-tx="moldent" style="background:radial-gradient(50% 40% at 80% 8%,rgba(201,162,75,.12),transparent 70%)"><div class="noise" style="opacity:.08"></div></div>
   <div class="tx" data-tx="letrinha" style="background-image:repeating-linear-gradient(0deg,rgba(232,93,31,.06) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(232,93,31,.06) 0 1px,transparent 1px 42px)"></div>
+  <div id="wipes"></div>
 </div>
 
 <div id="preloader" aria-hidden="true">
@@ -676,6 +680,8 @@ main{position:relative;z-index:1}
     metaTheme && metaTheme.setAttribute('content', t.bg);
   };
 
+  const setTx = name => { for (const el of txs) el.classList.toggle('on', el.dataset.tx === name); };
+
   function setTheme(name, origin) {
     if (!THEMES[name] || name === current) return;
     current = name;
@@ -683,6 +689,7 @@ main{position:relative;z-index:1}
 
     if (reduced || !wipes || !('animate' in Element.prototype)) {
       applyVars(t);
+      setTx(name);
     } else {
       // cortina circular: um disco com a nova cor cresce só com transform (roda na GPU).
       // As cores do texto trocam de uma vez no meio da cortina: nenhuma cor é animada.
@@ -704,7 +711,7 @@ main{position:relative;z-index:1}
       pending = token;
       anim.onfinish = () => {
         clearTimeout(swapTimer);
-        if (pending === token) { swap(); html.style.setProperty('--bg', t.bg); pending = null; }
+        if (pending === token) { swap(); html.style.setProperty('--bg', t.bg); setTx(name); pending = null; }
         requestAnimationFrame(() => w.remove());
       };
     }
@@ -719,10 +726,10 @@ main{position:relative;z-index:1}
       deck.classList.toggle('focus', previewing && !!t.num);
     }
     for (const a of railLinks) a.classList.toggle('active', a.dataset.k === name);
-    for (const el of txs) el.classList.toggle('on', el.dataset.tx === name);
     if (!previewing && live) live.textContent = t.label ? 'Pele do projeto ' + t.label : 'Pele do Willian';
   }
   applyVars(THEMES.base);
+  setTx('base');
 
   // qual seção ocupa a linha do meio da tela
   let lastY = scrollY, dirDown = true;
