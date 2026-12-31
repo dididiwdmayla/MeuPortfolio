@@ -1,7 +1,8 @@
 /* Medidor de fps do portfólio — só roda com ?bench na URL.
    Faz duas provas e mostra o resultado no canto da tela:
    1) rolagem do topo ao fim em 12 s;
-   2) troca de pele pelos 6 botões do topo, 1 s cada. */
+   2) troca de pele pelos 6 botões do topo, 1 s cada.
+   Com ?bench=peles, faz só a prova 2. */
 (() => {
   'use strict';
   const box = document.createElement('pre');
@@ -35,13 +36,17 @@
 
   (async () => {
     await wait(3200);
+    // ?bench=peles mede só a troca de pele
+    const only = new URLSearchParams(location.search).get('bench');
     window.scrollTo({ top: 0, behavior: 'instant' });
     await wait(400);
-    show('rolando…');
-    const max = document.documentElement.scrollHeight - innerHeight;
-    lines.push(await measure('rolagem', 12000, p => window.scrollTo({ top: p * max, behavior: 'instant' })));
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    await wait(1500);
+    if (only !== 'peles') {
+      show('rolando…');
+      const max = document.documentElement.scrollHeight - innerHeight;
+      lines.push(await measure('rolagem', 12000, p => window.scrollTo({ top: p * max, behavior: 'instant' })));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await wait(1500);
+    }
     show('trocando peles…');
     const sw = Array.from(document.querySelectorAll('.sw'));
     let lastI = -1;
