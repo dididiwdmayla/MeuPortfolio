@@ -326,10 +326,19 @@ main{position:relative;z-index:1}
   .js .shot .frame{opacity:1!important;transform:none!important}
   .marquee div,.badge svg,.blob{animation:none!important}
 }
+
+/* EXP */
+.exp-nodeck .deck{display:none!important}
+.exp-noshadow .card,.exp-noshadow .frame{box-shadow:none!important}
+.exp-notx .tx{transition:none!important}
+.exp-nofx .marquee div,.exp-nofx .badge svg,.exp-nofx .blob,.exp-nofx .status i::after,.exp-nofx .scroll-cue i{animation:none!important}
+.exp-nofx .noise{display:none}
+.exp-nodecktr .card{transition:none!important}
+.exp-nolayers .layers .tx{display:none}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');(new URLSearchParams(location.search).get('exp')||'').split(',').filter(Boolean).forEach(x=>document.documentElement.classList.add('exp-'+x))</script>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 
 <!-- texturas por pele + cortina da troca -->
@@ -681,7 +690,7 @@ main{position:relative;z-index:1}
     current = name;
     const t = THEMES[name];
 
-    if (reduced || !wipes || !('animate' in Element.prototype)) {
+    if (reduced || html.classList.contains('exp-nowipe') || !wipes || !('animate' in Element.prototype)) {
       applyVars(t);
     } else {
       // cortina circular: um disco com a nova cor cresce só com transform (roda na GPU).
@@ -698,7 +707,7 @@ main{position:relative;z-index:1}
       const anim = w.animate([{ transform: 'scale(0)' }, { transform: `scale(${(r / 128).toFixed(3)})` }],
         { duration: 720, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
       let swapped = false;
-      const swap = () => { if (swapped) return; swapped = true; for (const k of ['fg','muted','accent','line']) html.style.setProperty('--' + k, t[k]); };
+      const swap = () => { if (swapped) return; swapped = true; if (html.classList.contains('exp-noswap')) return; for (const k of ['fg','muted','accent','line']) html.style.setProperty('--' + k, t[k]); };
       const swapTimer = setTimeout(swap, 300);
       const token = { finish() { anim.finish(); } };
       pending = token;
